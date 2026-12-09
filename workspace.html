@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Assurance workspace · DecomLedger</title>
+  <link rel="icon" href="/brand/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/demo/deps/local-plex.css">
+  <script type="module" src="/src/workspace.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="/" aria-label="DecomLedger home"><img src="/brand/mark-reverse.svg" alt="" width="28" height="28">DecomLedger</a>
+    <button id="menu" class="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+    <nav id="navigation" aria-label="Workspace">
+      <span class="nav-group">Assurance</span>
+      <a href="?view=overview" data-view="overview">Overview</a>
+      <a href="?view=funding" data-view="funding">Funding &amp; obligations</a>
+      <span class="nav-group">Asset records</span>
+      <a href="?view=wells" data-view="wells">Well register</a>
+      <a href="?view=recovery" data-view="recovery">Asset recovery</a>
+      <span class="nav-group">Workspace</span>
+      <a href="?view=imports" data-view="imports">Evidence &amp; imports</a>
+      <a href="?view=reports" data-view="reports">Reports</a>
+      <a href="?view=settings" data-view="settings">Settings</a>
+    </nav>
+  </aside>
+  <div class="body">
+    <header class="scope" hidden>
+      <div class="scope-workspace">
+        <label for="workspace-select">Workspace</label>
+        <select id="workspace-select"></select>
+        <a class="quiet-link" href="/workspace-setup.html">New workspace</a>
+      </div>
+      <div class="scope-user"><span id="user-name"></span><button type="button" id="sign-out">Sign out</button></div>
+    </header>
+    <main id="content" class="content" tabindex="-1">
+      <p id="workspace-status" role="status">Loading your workspace…</p>
+      <div id="view"></div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

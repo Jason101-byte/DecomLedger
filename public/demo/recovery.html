@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asset recovery — DecomLedger</title>
+
+
+
+
+
+<link rel="icon" href="decomledger-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="deps/local-plex.css"><link rel="stylesheet" href="prototype.css"><script src="deps/tailwind.js?plugins=forms,container-queries"></script><script>tailwind.config = {"darkMode": "class", "theme": {"extend": {"colors": {"canvas": "#F6F5F1", "surface": "#FFFFFF", "on-surface": "#222421", "surface-subtle": "#F0EFEB", "ink": "#222421", "secondary": "#51554F", "muted": "#656A63", "rail": "#242522", "on-rail": "#E7E6E0", "rail-text": "#E7E6E0", "rail-muted": "#B8BBB4", "rail-active": "#373832", "rail-accent": "#D99C70", "primary": "#8A4529", "on-primary": "#FFFFFF", "primary-hover": "#71371F", "primary-soft": "#F5E7DD", "on-primary-soft": "#222421", "border": "#DADAD3", "control-border": "#777B72", "success": "#286442", "on-success": "#FFFFFF", "success-soft": "#E6F0E8", "on-success-soft": "#286442", "warning": "#875511", "on-warning": "#FFFFFF", "warning-soft": "#FBF0DB", "on-warning-soft": "#875511", "danger": "#A33232", "on-danger": "#FFFFFF", "danger-soft": "#F9E8E6", "on-danger-soft": "#A33232", "info": "#345D86", "on-info": "#FFFFFF", "info-soft": "#E8EFF6", "on-info-soft": "#345D86", "focus": "#345D86"}, "borderRadius": {"control": "4px", "panel": "6px", "tag": "2px", "full": "9999px"}, "spacing": {"space-1": "4px", "space-2": "8px", "space-3": "12px", "space-4": "16px", "space-6": "24px", "space-8": "32px", "space-12": "48px", "rail-width": "224px", "context-height": "56px", "gutter": "28px"}, "fontFamily": {"title": ["\"IBM Plex Sans\"", "sans-serif"], "subheading": ["\"IBM Plex Sans\"", "sans-serif"], "body": ["\"IBM Plex Sans\"", "sans-serif"], "table": ["\"IBM Plex Sans\"", "sans-serif"], "metadata": ["\"IBM Plex Sans\"", "sans-serif"], "display": ["\"IBM Plex Sans\"", "sans-serif"], "technical": ["\"IBM Plex Mono\"", "sans-serif"]}, "fontSize": {"page-title": ["28px", {"lineHeight": "36px", "fontWeight": "600"}], "section-title": ["18px", {"lineHeight": "26px", "fontWeight": "600"}], "subheading": ["15px", {"lineHeight": "22px", "fontWeight": "600"}], "body": ["14px", {"lineHeight": "21px", "fontWeight": "400"}], "table": ["13px", {"lineHeight": "19px", "fontWeight": "400"}], "metadata": ["12px", {"lineHeight": "18px", "fontWeight": "400"}], "financial-display": ["32px", {"lineHeight": "40px", "fontWeight": "600"}], "technical-id": ["12px", {"lineHeight": "18px", "fontWeight": "400"}]}, "transitionDuration": {"state-change": "150ms", "drawer-enter": "200ms"}, "transitionDelay": {"state-change": "0ms", "drawer-enter": "0ms"}, "transitionTimingFunction": {"state-change": "ease-out", "drawer-enter": "cubic-bezier(0.2, 0, 0, 1)"}}}}</script><script src="deps/lucide.js" defer></script><script src="prototype.js" defer></script></head>
+<body class="bg-canvas text-ink font-body antialiased" data-screen="recovery">
+  <a href="#main-content" class="skip-link">Skip to main content</a><div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Charcoal Navigation Rail (verbatim shell) -->
+    <aside class="w-full lg:w-rail-width bg-rail text-on-rail lg:min-h-[1024px] flex flex-col justify-between shrink-0 border-b lg:border-b-0 lg:border-r border-border" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-context-height px-space-4 flex items-center gap-space-3 border-b border-rail-active">
+          <svg width="20" height="20" viewbox="0 0 20 20" fill="none" aria-hidden="true" class="shrink-0 text-rail-accent">
+            <line x1="4" y1="3" x2="4" y2="17" stroke="currentColor" stroke-width="1.75"></line>
+            <line x1="7" y1="5" x2="17" y2="5" stroke="currentColor" stroke-width="1.75"></line>
+            <line x1="7" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.75"></line>
+            <line x1="7" y1="15" x2="14" y2="15" stroke="currentColor" stroke-width="1.75"></line>
+          </svg>
+          <span data-design-text-token="subheading" class="font-subheading text-subheading font-semibold text-rail-text tracking-tight">DecomLedger</span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="p-space-3 flex flex-col gap-space-6">
+          <div class="flex flex-col gap-space-1">
+            <span data-design-text-token="metadata" class="px-space-3 py-space-1 font-metadata text-metadata font-medium text-rail-muted">Assurance</span>
+            <a href="overview.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted hover:bg-rail-active hover:text-rail-text font-body text-body transition-colors duration-state-change">
+              <i data-lucide="layout-list" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Overview</span>
+            </a>
+            <a href="funding.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted hover:bg-rail-active hover:text-rail-text font-body text-body transition-colors duration-state-change">
+              <i data-lucide="scale" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Funding &amp; obligations</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-space-1">
+            <span data-design-text-token="metadata" class="px-space-3 py-space-1 font-metadata text-metadata font-medium text-rail-muted">Asset records</span>
+            <a href="wells.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted hover:bg-rail-active hover:text-rail-text font-body text-body transition-colors duration-state-change">
+              <i data-lucide="layers" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Well register</span>
+            </a>
+            <a href="recovery.html" aria-current="page" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control bg-rail-active text-rail-text border-l-2 border-l-rail-accent font-body text-body font-medium">
+              <i data-lucide="package-check" class="w-4 h-4 text-rail-accent shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Asset recovery</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-space-1">
+            <span data-design-text-token="metadata" class="px-space-3 py-space-1 font-metadata text-metadata font-medium text-rail-muted">Workspace</span>
+            <a href="imports.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted hover:bg-rail-active hover:text-rail-text font-body text-body transition-colors duration-state-change">
+              <i data-lucide="folder-open" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Evidence &amp; imports</span>
+            </a>
+            <a href="reports.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted hover:bg-rail-active hover:text-rail-text font-body text-body transition-colors duration-state-change">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Reports</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-space-3 border-t border-rail-active">
+        <a href="settings.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted hover:bg-rail-active hover:text-rail-text font-body text-body transition-colors duration-state-change">
+          <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="body">Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Context Bar (verbatim shell) -->
+      <header class="h-context-height bg-surface border-b border-border px-space-6 flex items-center justify-between gap-space-4 shrink-0">
+        <div class="flex flex-wrap items-center gap-space-3">
+          <div class="flex items-center gap-space-2 px-space-3 py-space-1 rounded-control bg-surface-subtle border border-border">
+            <span data-design-text-token="metadata" class="font-metadata text-metadata text-muted">Portfolio:</span>
+            <span data-design-text-token="table" class="font-table text-table font-medium text-ink">Demo Field A-01</span>
+          </div>
+          <div class="flex items-center gap-space-2 px-space-3 py-space-1 rounded-control bg-surface-subtle border border-border">
+            <span data-design-text-token="table" class="font-table text-table font-medium text-ink">FY 2026</span>
+          </div>
+          <div class="flex items-center gap-space-2 px-space-3 py-space-1 rounded-control bg-surface-subtle border border-border">
+            <span data-design-text-token="table" class="font-table text-table font-medium text-ink">USD</span>
+          </div>
+          <span data-design-text-token="metadata" class="px-space-2 py-0.5 rounded-tag bg-surface-subtle border border-border font-metadata text-metadata text-secondary">Demo workspace</span>
+        </div>
+
+        <div class="flex items-center gap-space-4 shrink-0">
+          <span data-design-text-token="metadata" class="font-metadata text-metadata text-muted">As of 09 Dec 2026</span>
+          <div class="h-4 w-px bg-border" aria-hidden="true"></div>
+          <button type="button" class="flex items-center gap-space-2 text-ink hover:text-primary font-table text-table font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus rounded-control px-space-2 py-space-1">
+            <span data-design-text-token="table">A. Okafor</span>
+            <span data-design-text-token="metadata" class="font-metadata text-metadata text-muted font-normal">Reviewer</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-muted" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Recovery Content -->
+      <main class="flex-1 p-gutter flex flex-col gap-space-6" id="main-content">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-space-4">
+          <div class="flex flex-col gap-space-1">
+            <h1 data-design-text-token="page-title" class="font-title text-page-title text-ink">Asset recovery</h1>
+            <p data-design-text-token="body" class="font-body text-body text-secondary">AssetRecover equipment register • Hypothetical category estimates separate from statutory funding</p>
+          </div>
+          <div class="flex items-center gap-space-3 shrink-0">
+            <button type="button" class="inline-flex items-center justify-center gap-space-2 h-9 px-space-4 rounded-control bg-primary text-on-primary font-medium hover:bg-primary-hover whitespace-nowrap">
+              <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="body" class="font-body text-body font-medium">Register recovery item</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ruled Recovery Summary Strip -->
+        <section aria-label="Equipment recovery summary" class="bg-surface border border-border rounded-panel grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
+          <div class="p-space-6 flex flex-col gap-space-1">
+            <span data-design-text-token="metadata" class="font-metadata text-metadata font-medium text-secondary">Estimated net recovery</span>
+            <span data-design-text-token="financial-display" class="font-display text-financial-display text-ink tabular-nums">$400,000</span>
+            <span data-design-text-token="metadata" class="font-metadata text-metadata text-muted">4 category records • Unverified estimate</span>
+          </div>
+          <div class="p-space-6 flex flex-col gap-space-1">
+            <span data-design-text-token="metadata" class="font-metadata text-metadata font-medium text-secondary">Approved for disposition</span>
+            <span data-design-text-token="financial-display" class="font-display text-financial-display text-ink tabular-nums">$0</span>
+            <span data-design-text-token="metadata" class="font-metadata text-metadata text-muted">No disposition approvals recorded</span>
+          </div>
+          <div class="p-space-6 flex flex-col gap-space-1">
+            <span data-design-text-token="metadata" class="font-metadata text-metadata font-medium text-secondary">Realized net proceeds</span>
+            <span data-design-text-token="financial-display" class="font-display text-financial-display text-ink tabular-nums">$0</span>
+            <span data-design-text-token="metadata" class="font-metadata text-metadata text-muted">Never deducted from statutory contributions</span>
+          </div>
+        </section>
+
+        <!-- Recovery Register Table -->
+        <section aria-labelledby="recovery-table-heading" class="flex flex-col gap-space-3">
+          <h2 id="recovery-table-heading" data-design-text-token="section-title" class="font-title text-section-title text-ink">Registered equipment categories</h2>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-border rounded-panel overflow-x-auto" role="region" aria-label="Asset recovery register">
+            <table class="w-full border-collapse text-left">
+              <thead class="bg-surface-subtle border-b border-border">
+                <tr class="h-10">
+                  <th scope="col" class="px-space-4 font-metadata text-metadata font-medium text-secondary">
+                    <span data-design-text-token="metadata">Asset ID</span>
+                  </th>
+                  <th scope="col" class="px-space-4 font-metadata text-metadata font-medium text-secondary">
+                    <span data-design-text-token="metadata">Category &amp; facility</span>
+                  </th>
+                  <th scope="col" class="px-space-4 font-metadata text-metadata font-medium text-secondary">
+                    <span data-design-text-token="metadata">Legal owner</span>
+                  </th>
+                  <th scope="col" class="px-space-4 font-metadata text-metadata font-medium text-secondary">
+                    <span data-design-text-token="metadata">Disposition option</span>
+                  </th>
+                  <th scope="col" class="px-space-4 font-metadata text-metadata font-medium text-secondary text-right">
+                    <span data-design-text-token="metadata">Est. net recovery (USD)</span>
+                  </th>
+                  <th scope="col" class="px-space-4 font-metadata text-metadata font-medium text-secondary">
+                    <span data-design-text-token="metadata">State</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="h-11 hover:bg-surface-subtle">
+                  <td class="px-space-4 font-technical text-technical-id font-medium text-ink">
+                    <span data-design-text-token="technical-id">AR-001</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink">
+                    <span data-design-text-token="table">Pumps • Field A-01</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-secondary">
+                    <span data-design-text-token="table">JV Field A-01</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-secondary">
+                    <span data-design-text-token="table">Refurbish &amp; transfer</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink text-right tabular-nums">
+                    <span data-design-text-token="table">$120,000</span>
+                  </td>
+                  <td class="px-space-4">
+                    <span class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-tag bg-surface-subtle text-secondary border border-border font-metadata text-metadata font-medium whitespace-nowrap">
+                      <span data-design-text-token="metadata">Estimated</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <tr class="h-11 hover:bg-surface-subtle">
+                  <td class="px-space-4 font-technical text-technical-id font-medium text-ink">
+                    <span data-design-text-token="technical-id">AR-002</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink">
+                    <span data-design-text-token="table">Generators • Field A-01</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-secondary">
+                    <span data-design-text-token="table">JV Field A-01</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-secondary">
+                    <span data-design-text-token="table">Sale (pending check)</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink text-right tabular-nums">
+                    <span data-design-text-token="table">$150,000</span>
+                  </td>
+                  <td class="px-space-4">
+                    <span class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-tag bg-surface-subtle text-secondary border border-border font-metadata text-metadata font-medium whitespace-nowrap">
+                      <span data-design-text-token="metadata">Estimated</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <tr class="h-11 hover:bg-surface-subtle">
+                  <td class="px-space-4 font-technical text-technical-id font-medium text-ink">
+                    <span data-design-text-token="technical-id">AR-003</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink">
+                    <span data-design-text-token="table">Valves • Field A-01</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-secondary">
+                    <span data-design-text-token="table">JV Field A-01</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-secondary">
+                    <span data-design-text-token="table">Internal reuse</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink text-right tabular-nums">
+                    <span data-design-text-token="table">$50,000</span>
+                  </td>
+                  <td class="px-space-4">
+                    <span class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-tag bg-surface-subtle text-secondary border border-border font-metadata text-metadata font-medium whitespace-nowrap">
+                      <span data-design-text-token="metadata">Estimated</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <tr class="h-11 hover:bg-surface-subtle">
+                  <td class="px-space-4 font-technical text-technical-id font-medium text-ink">
+                    <span data-design-text-token="technical-id">AR-004</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink">
+                    <span data-design-text-token="table">Recyclable materials • Field A-01</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-secondary">
+                    <span data-design-text-token="table">JV Field A-01</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-secondary">
+                    <span data-design-text-token="table">Scrap / recycling</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink text-right tabular-nums">
+                    <span data-design-text-token="table">$80,000</span>
+                  </td>
+                  <td class="px-space-4">
+                    <span class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-tag bg-surface-subtle text-secondary border border-border font-metadata text-metadata font-medium whitespace-nowrap">
+                      <span data-design-text-token="metadata">Estimated</span>
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+              <tfoot class="bg-surface-subtle border-t border-border">
+                <tr class="h-11 font-medium">
+                  <td class="px-space-4 font-table text-table text-ink" colspan="4">
+                    <span data-design-text-token="table">Total estimated net recovery (unverified)</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink text-right tabular-nums">
+                    <span data-design-text-token="table">$400,000</span>
+                  </td>
+                  <td class="px-space-4 font-metadata text-metadata text-muted">
+                    <span data-design-text-token="metadata">Unverified estimate</span>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

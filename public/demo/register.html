@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account · DecomLedger</title>
+  <meta name="description" content="DecomLedger is an assurance workspace for upstream abandonment funding and supporting evidence.">
+  <link rel="icon" href="decomledger-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="deps/local-plex.css">
+  <link rel="stylesheet" href="pitch.css">
+  <script src="pitch.js" defer></script>
+</head>
+<body class="access" data-step="register">
+<a class="skip" href="#main">Skip to main</a>
+
+<div class="access-shell">
+  <div class="access-pane">
+    <header class="access-header"><a href="index.html" class="brand " aria-label="DecomLedger home"><img src="decomledger-mark.svg" alt="" width="32" height="32"><span>DecomLedger</span></a><a href="index.html" class="nav-link">Back to home</a></header>
+    <main id="main" class="access-card" aria-labelledby="access-title">
+
+      <h1 id="access-title">Create an account</h1>
+      <p class="access-intro">Start reviewing abandonment funding and its source evidence in one workspace.</p>
+
+      <form action="register.html" method="post" data-next="verify-email.html"><div class="field"><label for="full-name">Full name</label><input id="full-name" class="form-input" type="text" autocomplete="name" required></div><div class="field"><label for="email">Work email</label><input id="email" class="form-input" type="email" autocomplete="email" required></div><div class="field"><label for="password">Password</label><div class="password-control"><input id="password" class="form-input" type="password" autocomplete="new-password" required minlength="8" aria-describedby="password-hint"><button type="button" aria-controls="password" data-password="password" aria-label="Show password" aria-pressed="false">Show</button></div><p id="password-hint" class="field-hint">Use 8 or more characters.</p></div><p class="form-error" role="alert" hidden></p><button class="button button-primary full" type="submit">Create account</button></form>
+
+      <div class="account-links"><p>Already have an account? <a href="sign-in.html" class="text-link">Sign in</a></p></div>
+    </main>
+    <footer class="access-footer">Pitch demo · Use sample details.</footer>
+  </div>
+  <aside class="access-aside" aria-label="DecomLedger assurance workspace">
+    <div class="aside-inner">
+      <p class="eyebrow">Decommissioning assurance</p>
+      <h2>Follow the funding.<br>Find the evidence.</h2>
+      <div class="aside-record">
+        <div class="aside-row"><span>Obligation</span><strong>DL-002</strong></div>
+        <div class="aside-row"><span>Outstanding · USD</span><strong>$200,000</strong></div>
+        <div class="aside-row"><span>Source locator</span><strong>Escrow · row 15</strong></div>
+      </div>
+      <p class="aside-note">Demo Field A-01 · FY 2026 · Synthetic data</p>
+    </div>
+  </aside>
+</div>
+
+</body>
+</html>

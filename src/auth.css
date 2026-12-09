@@ -1,0 +1,4 @@
+.auth-status:empty { display: none; }
+.auth-status { color: #51554f; font-size: 14px; margin-bottom: 16px; }
+.auth-status[data-error] { color: #a33232; }
+[aria-busy="true"] button { opacity: .66; }

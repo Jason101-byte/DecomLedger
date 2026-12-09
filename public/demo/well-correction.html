@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Well register — Correct event — DecomLedger</title>
+
+
+
+
+
+<link rel="icon" href="decomledger-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="deps/local-plex.css"><link rel="stylesheet" href="prototype.css"><script src="deps/tailwind.js?plugins=forms,container-queries"></script><script>tailwind.config = {"darkMode": "class", "theme": {"extend": {"colors": {"canvas": "#F6F5F1", "surface": "#FFFFFF", "on-surface": "#222421", "surface-subtle": "#F0EFEB", "ink": "#222421", "secondary": "#51554F", "muted": "#656A63", "rail": "#242522", "on-rail": "#E7E6E0", "rail-text": "#E7E6E0", "rail-muted": "#B8BBB4", "rail-active": "#373832", "rail-accent": "#D99C70", "primary": "#8A4529", "on-primary": "#FFFFFF", "primary-hover": "#71371F", "primary-soft": "#F5E7DD", "on-primary-soft": "#222421", "border": "#DADAD3", "control-border": "#777B72", "success": "#286442", "on-success": "#FFFFFF", "success-soft": "#E6F0E8", "on-success-soft": "#286442", "warning": "#875511", "on-warning": "#FFFFFF", "warning-soft": "#FBF0DB", "on-warning-soft": "#875511", "danger": "#A33232", "on-danger": "#FFFFFF", "danger-soft": "#F9E8E6", "on-danger-soft": "#A33232", "info": "#345D86", "on-info": "#FFFFFF", "info-soft": "#E8EFF6", "on-info-soft": "#345D86", "focus": "#345D86"}, "borderRadius": {"control": "4px", "panel": "6px", "tag": "2px", "full": "9999px"}, "spacing": {"space-1": "4px", "space-2": "8px", "space-3": "12px", "space-4": "16px", "space-6": "24px", "space-8": "32px", "space-12": "48px", "rail-width": "224px", "context-height": "56px", "gutter": "28px"}, "fontFamily": {"title": ["\"IBM Plex Sans\"", "sans-serif"], "subheading": ["\"IBM Plex Sans\"", "sans-serif"], "body": ["\"IBM Plex Sans\"", "sans-serif"], "table": ["\"IBM Plex Sans\"", "sans-serif"], "metadata": ["\"IBM Plex Sans\"", "sans-serif"], "display": ["\"IBM Plex Sans\"", "sans-serif"], "technical": ["\"IBM Plex Mono\"", "sans-serif"]}, "fontSize": {"page-title": ["28px", {"lineHeight": "36px", "fontWeight": "600"}], "section-title": ["18px", {"lineHeight": "26px", "fontWeight": "600"}], "subheading": ["15px", {"lineHeight": "22px", "fontWeight": "600"}], "body": ["14px", {"lineHeight": "21px", "fontWeight": "400"}], "table": ["13px", {"lineHeight": "19px", "fontWeight": "400"}], "metadata": ["12px", {"lineHeight": "18px", "fontWeight": "400"}], "financial-display": ["32px", {"lineHeight": "40px", "fontWeight": "600"}], "technical-id": ["12px", {"lineHeight": "18px", "fontWeight": "400"}]}, "transitionDuration": {"state-change": "150ms", "drawer-enter": "200ms"}, "transitionDelay": {"state-change": "0ms", "drawer-enter": "0ms"}, "transitionTimingFunction": {"state-change": "ease-out", "drawer-enter": "cubic-bezier(0.2, 0, 0, 1)"}}}}</script><script src="deps/lucide.js" defer></script><script src="prototype.js" defer></script></head>
+<body class="bg-canvas text-ink font-body antialiased" data-screen="well-correction">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Charcoal Navigation Rail (verbatim shell) -->
+    <aside class="w-full lg:w-rail-width bg-rail text-on-rail lg:min-h-[1024px] flex flex-col justify-between shrink-0 border-b lg:border-b-0 lg:border-r border-border" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-context-height px-space-4 flex items-center gap-space-3 border-b border-rail-active">
+          <svg width="20" height="20" viewbox="0 0 20 20" fill="none" aria-hidden="true" class="shrink-0 text-rail-accent">
+            <line x1="4" y1="3" x2="4" y2="17" stroke="currentColor" stroke-width="1.75"></line>
+            <line x1="7" y1="5" x2="17" y2="5" stroke="currentColor" stroke-width="1.75"></line>
+            <line x1="7" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.75"></line>
+            <line x1="7" y1="15" x2="14" y2="15" stroke="currentColor" stroke-width="1.75"></line>
+          </svg>
+          <span data-design-text-token="subheading" class="font-subheading text-subheading font-semibold text-rail-text tracking-tight">DecomLedger</span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="p-space-3 flex flex-col gap-space-6">
+          <div class="flex flex-col gap-space-1">
+            <span data-design-text-token="metadata" class="px-space-3 py-space-1 font-metadata text-metadata font-medium text-rail-muted">Assurance</span>
+            <a href="overview.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted font-body text-body">
+              <i data-lucide="layout-list" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Overview</span>
+            </a>
+            <a href="funding.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted font-body text-body">
+              <i data-lucide="scale" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Funding &amp; obligations</span>
+            </a>
+          </div>
+          <div class="flex flex-col gap-space-1">
+            <span data-design-text-token="metadata" class="px-space-3 py-space-1 font-metadata text-metadata font-medium text-rail-muted">Asset records</span>
+            <a href="wells.html" aria-current="page" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control bg-rail-active text-rail-text border-l-2 border-l-rail-accent font-body text-body font-medium">
+              <i data-lucide="layers" class="w-4 h-4 text-rail-accent shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Well register</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+      <div class="p-space-3 border-t border-rail-active">
+        <a href="settings.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted font-body text-body">
+          <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="body">Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace with Centered Modal Dialog -->
+    <div class="flex-1 min-w-0 flex flex-col bg-surface-subtle p-gutter items-center justify-center">
+      <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full max-w-lg bg-surface border border-border rounded-panel overflow-hidden">
+        <header class="px-space-6 py-space-4 border-b border-border flex items-start justify-between gap-space-4">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="technical-id" class="font-technical text-technical-id font-medium text-primary">Well W-014 • Demo Field A-01</span>
+            <h1 id="modal-title" data-design-text-token="section-title" class="font-title text-section-title text-ink">Correct lifecycle event</h1>
+          </div>
+          <a href="wells.html" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-control text-secondary hover:bg-surface-subtle">
+            <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+        </header>
+
+        <form class="p-space-6 flex flex-col gap-space-4">
+          <div class="flex flex-col gap-space-1">
+            <label for="ev-type" class="font-metadata text-metadata font-medium text-secondary">Event type</label>
+            <select id="ev-type" class="h-9 rounded-control border border-control-border bg-surface px-space-3 font-table text-table text-ink">
+              <option selected>Temporary suspension</option>
+              <option>Integrity inspection</option>
+              <option>Abandonment</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-space-3">
+            <div class="flex flex-col gap-space-1">
+              <label for="ev-occ" class="font-metadata text-metadata font-medium text-secondary">Occurrence date</label>
+              <input id="ev-occ" type="text" value="02 Oct 2026" class="h-9 rounded-control border border-control-border bg-surface px-space-3 font-table text-table text-ink">
+            </div>
+            <div class="flex flex-col gap-space-1">
+              <label for="ev-rec" class="font-metadata text-metadata font-medium text-secondary">Recorded date</label>
+              <input id="ev-rec" type="text" value="09 Dec 2026" class="h-9 rounded-control border border-control-border bg-surface px-space-3 font-table text-table text-ink">
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-space-1">
+            <label for="ev-reason" class="font-metadata text-metadata font-medium text-secondary">Reason for correction (required)</label>
+            <textarea id="ev-reason" rows="2" class="rounded-control border border-control-border bg-surface p-space-3 font-table text-table text-ink">Attaching signed wellhead suspension notice (DEMO) to resolve missing source gap.</textarea>
+          </div>
+
+          <div class="p-space-3 rounded-control bg-surface-subtle border border-border flex items-center justify-between gap-space-3">
+            <span data-design-text-token="metadata" class="font-metadata text-metadata text-secondary">Prior event record is preserved in the audit trail.</span>
+            <span data-design-text-token="metadata" class="font-metadata text-metadata font-medium text-ink shrink-0">J. Adeyemi</span>
+          </div>
+        </form>
+
+        <footer class="px-space-6 py-space-4 bg-surface-subtle border-t border-border flex items-center justify-end gap-space-3">
+          <a href="wells.html" class="inline-flex items-center justify-center h-9 px-space-4 rounded-control bg-surface border border-control-border font-body text-body font-medium text-ink hover:bg-canvas whitespace-nowrap">
+            <span data-design-text-token="body">Cancel</span>
+          </a>
+          <button type="button" class="inline-flex items-center justify-center h-9 px-space-4 rounded-control bg-primary text-on-primary font-body text-body font-medium hover:bg-primary-hover whitespace-nowrap">
+            <span data-design-text-token="body">Save correction</span>
+          </button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obligation DL-001 (Mobile) — DecomLedger</title>
+
+
+
+
+
+<link rel="icon" href="decomledger-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="deps/local-plex.css"><link rel="stylesheet" href="prototype.css"><script src="deps/tailwind.js?plugins=forms,container-queries"></script><script>tailwind.config = {"darkMode": "class", "theme": {"extend": {"colors": {"canvas": "#F6F5F1", "surface": "#FFFFFF", "on-surface": "#222421", "surface-subtle": "#F0EFEB", "ink": "#222421", "secondary": "#51554F", "muted": "#656A63", "rail": "#242522", "on-rail": "#E7E6E0", "rail-text": "#E7E6E0", "rail-muted": "#B8BBB4", "rail-active": "#373832", "rail-accent": "#D99C70", "primary": "#8A4529", "on-primary": "#FFFFFF", "primary-hover": "#71371F", "primary-soft": "#F5E7DD", "on-primary-soft": "#222421", "border": "#DADAD3", "control-border": "#777B72", "success": "#286442", "on-success": "#FFFFFF", "success-soft": "#E6F0E8", "on-success-soft": "#286442", "warning": "#875511", "on-warning": "#FFFFFF", "warning-soft": "#FBF0DB", "on-warning-soft": "#875511", "danger": "#A33232", "on-danger": "#FFFFFF", "danger-soft": "#F9E8E6", "on-danger-soft": "#A33232", "info": "#345D86", "on-info": "#FFFFFF", "info-soft": "#E8EFF6", "on-info-soft": "#345D86", "focus": "#345D86"}, "borderRadius": {"control": "4px", "panel": "6px", "tag": "2px", "full": "9999px"}, "spacing": {"space-1": "4px", "space-2": "8px", "space-3": "12px", "space-4": "16px", "space-6": "24px", "space-8": "32px", "space-12": "48px", "rail-width": "224px", "context-height": "56px", "gutter": "28px"}, "fontFamily": {"title": ["\"IBM Plex Sans\"", "sans-serif"], "subheading": ["\"IBM Plex Sans\"", "sans-serif"], "body": ["\"IBM Plex Sans\"", "sans-serif"], "table": ["\"IBM Plex Sans\"", "sans-serif"], "metadata": ["\"IBM Plex Sans\"", "sans-serif"], "display": ["\"IBM Plex Sans\"", "sans-serif"], "technical": ["\"IBM Plex Mono\"", "sans-serif"]}, "fontSize": {"page-title": ["28px", {"lineHeight": "36px", "fontWeight": "600"}], "section-title": ["18px", {"lineHeight": "26px", "fontWeight": "600"}], "subheading": ["15px", {"lineHeight": "22px", "fontWeight": "600"}], "body": ["14px", {"lineHeight": "21px", "fontWeight": "400"}], "table": ["13px", {"lineHeight": "19px", "fontWeight": "400"}], "metadata": ["12px", {"lineHeight": "18px", "fontWeight": "400"}], "financial-display": ["32px", {"lineHeight": "40px", "fontWeight": "600"}], "technical-id": ["12px", {"lineHeight": "18px", "fontWeight": "400"}]}, "transitionDuration": {"state-change": "150ms", "drawer-enter": "200ms"}, "transitionDelay": {"state-change": "0ms", "drawer-enter": "0ms"}, "transitionTimingFunction": {"state-change": "ease-out", "drawer-enter": "cubic-bezier(0.2, 0, 0, 1)"}}}}</script><script src="deps/lucide.js" defer></script><script src="prototype.js" defer></script></head>
+<body class="bg-canvas text-ink font-body antialiased" data-screen="obligation">
+  <a href="#main-content" class="skip-link">Skip to main content</a><div class="min-h-[884px] flex flex-col justify-between max-w-md mx-auto bg-canvas" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Contextual Bar -->
+    <header class="sticky top-0 z-10 bg-surface border-b border-border px-space-4 py-space-2 flex items-center justify-between gap-space-2">
+      <a href="funding.html" class="inline-flex items-center gap-space-1 min-h-[44px] px-space-2 -ml-space-2 rounded-control text-ink hover:bg-surface-subtle font-table text-table font-medium">
+        <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+        <span data-design-text-token="table">Register</span>
+      </a>
+      <span data-design-text-token="technical-id" class="font-technical text-technical-id font-medium text-ink">DL-001</span>
+      <span data-design-text-token="metadata" class="px-space-2 py-0.5 rounded-tag bg-surface-subtle border border-border font-metadata text-metadata text-secondary">Demo</span>
+    </header>
+
+    <!-- Main Full-Screen Record Detail -->
+    <main class="flex-1 p-space-4 flex flex-col gap-space-4" id="main-content">
+      <!-- Record Identity -->
+      <section aria-labelledby="mobile-title" class="bg-surface border border-border rounded-panel p-space-4 flex flex-col gap-space-2">
+        <div class="flex items-center justify-between gap-space-2">
+          <span data-design-text-token="technical-id" class="font-technical text-technical-id font-medium text-primary">Obligation DL-001</span>
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-tag bg-warning-soft text-on-warning-soft font-metadata text-metadata font-medium whitespace-nowrap">
+            <i data-lucide="alert-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+            <span data-design-text-token="metadata">Needs review</span>
+          </span>
+        </div>
+        <h1 id="mobile-title" data-design-text-token="section-title" class="font-title text-section-title text-ink">Demo Field A-01 / Partner A</h1>
+        <span data-design-text-token="metadata" class="font-metadata text-metadata text-secondary">FY 2026 • USD • As of 09 Dec 2026</span>
+      </section>
+
+      <!-- Contribution Calculation -->
+      <section aria-labelledby="mobile-calc-heading" class="bg-surface border border-border rounded-panel p-space-4 flex flex-col gap-space-3">
+        <h2 id="mobile-calc-heading" data-design-text-token="subheading" class="font-subheading text-subheading text-ink">Contribution calculation</h2>
+        <div class="flex flex-col gap-space-2 font-table text-table">
+          <div class="flex justify-between gap-space-3">
+            <span data-design-text-token="table" class="text-secondary">Approved required</span>
+            <span data-design-text-token="table" class="text-ink tabular-nums">$800,000</span>
+          </div>
+          <div class="flex justify-between gap-space-3">
+            <span data-design-text-token="table" class="text-secondary">Verified eligible paid</span>
+            <span data-design-text-token="table" class="text-ink tabular-nums">$600,000</span>
+          </div>
+          <div class="flex justify-between gap-space-3">
+            <span data-design-text-token="table" class="text-secondary">Verified offsets</span>
+            <span data-design-text-token="table" class="text-muted tabular-nums">$0</span>
+          </div>
+          <div class="flex justify-between gap-space-3 border-t border-border pt-space-2 font-medium">
+            <span data-design-text-token="table" class="text-ink">Outstanding difference</span>
+            <span data-design-text-token="table" class="text-warning tabular-nums">$200,000</span>
+          </div>
+        </div>
+        <p data-design-text-token="metadata" class="font-metadata text-metadata text-muted">Potential shortfall; not a legal determination.</p>
+      </section>
+
+      <!-- Supporting Evidence -->
+      <section aria-labelledby="mobile-evidence-heading" class="bg-surface border border-border rounded-panel p-space-4 flex flex-col gap-space-3">
+        <h2 id="mobile-evidence-heading" data-design-text-token="subheading" class="font-subheading text-subheading text-ink">Supporting evidence</h2>
+        <ul class="flex flex-col gap-space-2">
+          <li class="p-space-3 rounded-control bg-surface-subtle border border-border flex items-center justify-between gap-space-3">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="table" class="font-table text-table font-medium text-ink">Approved schedule (DEMO)</span>
+              <span data-design-text-token="metadata" class="font-metadata text-metadata text-secondary">Sheet 1, row 8</span>
+            </div>
+            <button type="button" class="min-h-[44px] px-space-3 rounded-control bg-surface border border-control-border font-metadata text-metadata font-medium text-ink shrink-0">
+              <span data-design-text-token="metadata">Open</span>
+            </button>
+          </li>
+
+          <li class="p-space-3 rounded-control bg-surface-subtle border border-border flex items-center justify-between gap-space-3">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="table" class="font-table text-table font-medium text-ink">Escrow statement (DEMO)</span>
+              <span data-design-text-token="metadata" class="font-metadata text-metadata text-secondary">Sheet 1, row 14</span>
+            </div>
+            <button type="button" class="min-h-[44px] px-space-3 rounded-control bg-surface border border-control-border font-metadata text-metadata font-medium text-ink shrink-0">
+              <span data-design-text-token="metadata">Open</span>
+            </button>
+          </li>
+
+          <li class="p-space-3 rounded-control bg-surface-subtle border border-border flex items-center justify-between gap-space-3">
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span data-design-text-token="table" class="font-table text-table font-medium text-ink">Offset record</span>
+              <span data-design-text-token="metadata" class="font-metadata text-metadata text-muted">Confirmed none</span>
+            </div>
+            <button type="button" class="min-h-[44px] px-space-3 rounded-control bg-surface border border-control-border font-metadata text-metadata font-medium text-ink shrink-0">
+              <span data-design-text-token="metadata">Open</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Review History -->
+      <section aria-labelledby="mobile-history-heading" class="bg-surface border border-border rounded-panel p-space-4 flex flex-col gap-space-2">
+        <h2 id="mobile-history-heading" data-design-text-token="subheading" class="font-subheading text-subheading text-ink">Review history</h2>
+        <div class="flex justify-between gap-space-2 font-metadata text-metadata">
+          <span data-design-text-token="metadata" class="text-secondary">Matched escrow ($600,000) • System</span>
+          <span data-design-text-token="metadata" class="text-muted shrink-0 tabular-nums">09 Dec, 09:42</span>
+        </div>
+        <div class="flex justify-between gap-space-2 font-metadata text-metadata">
+          <span data-design-text-token="metadata" class="text-secondary">Imported schedule ($800,000) • A. Okafor</span>
+          <span data-design-text-token="metadata" class="text-muted shrink-0 tabular-nums">09 Dec, 09:15</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Action Bar (44px touch targets) -->
+    <footer class="sticky bottom-0 bg-surface border-t border-border p-space-4 flex items-center gap-space-3">
+      <button type="button" class="flex-1 min-h-[44px] px-space-3 rounded-control bg-surface border border-control-border text-ink font-body text-body font-medium whitespace-nowrap">
+        <span data-design-text-token="body">Request evidence</span>
+      </button>
+      <button type="button" class="flex-1 min-h-[44px] px-space-3 rounded-control bg-primary text-on-primary font-body text-body font-medium whitespace-nowrap">
+        <span data-design-text-token="body">Record review</span>
+      </button>
+    </footer>
+  </div>
+
+
+</body></html>

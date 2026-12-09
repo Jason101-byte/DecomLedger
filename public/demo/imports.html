@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evidence &amp; imports — DecomLedger</title>
+
+
+
+
+
+<link rel="icon" href="decomledger-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="deps/local-plex.css"><link rel="stylesheet" href="prototype.css"><script src="deps/tailwind.js?plugins=forms,container-queries"></script><script>tailwind.config = {"darkMode": "class", "theme": {"extend": {"colors": {"canvas": "#F6F5F1", "surface": "#FFFFFF", "on-surface": "#222421", "surface-subtle": "#F0EFEB", "ink": "#222421", "secondary": "#51554F", "muted": "#656A63", "rail": "#242522", "on-rail": "#E7E6E0", "rail-text": "#E7E6E0", "rail-muted": "#B8BBB4", "rail-active": "#373832", "rail-accent": "#D99C70", "primary": "#8A4529", "on-primary": "#FFFFFF", "primary-hover": "#71371F", "primary-soft": "#F5E7DD", "on-primary-soft": "#222421", "border": "#DADAD3", "control-border": "#777B72", "success": "#286442", "on-success": "#FFFFFF", "success-soft": "#E6F0E8", "on-success-soft": "#286442", "warning": "#875511", "on-warning": "#FFFFFF", "warning-soft": "#FBF0DB", "on-warning-soft": "#875511", "danger": "#A33232", "on-danger": "#FFFFFF", "danger-soft": "#F9E8E6", "on-danger-soft": "#A33232", "info": "#345D86", "on-info": "#FFFFFF", "info-soft": "#E8EFF6", "on-info-soft": "#345D86", "focus": "#345D86"}, "borderRadius": {"control": "4px", "panel": "6px", "tag": "2px", "full": "9999px"}, "spacing": {"space-1": "4px", "space-2": "8px", "space-3": "12px", "space-4": "16px", "space-6": "24px", "space-8": "32px", "space-12": "48px", "rail-width": "224px", "context-height": "56px", "gutter": "28px"}, "fontFamily": {"title": ["\"IBM Plex Sans\"", "sans-serif"], "subheading": ["\"IBM Plex Sans\"", "sans-serif"], "body": ["\"IBM Plex Sans\"", "sans-serif"], "table": ["\"IBM Plex Sans\"", "sans-serif"], "metadata": ["\"IBM Plex Sans\"", "sans-serif"], "display": ["\"IBM Plex Sans\"", "sans-serif"], "technical": ["\"IBM Plex Mono\"", "sans-serif"]}, "fontSize": {"page-title": ["28px", {"lineHeight": "36px", "fontWeight": "600"}], "section-title": ["18px", {"lineHeight": "26px", "fontWeight": "600"}], "subheading": ["15px", {"lineHeight": "22px", "fontWeight": "600"}], "body": ["14px", {"lineHeight": "21px", "fontWeight": "400"}], "table": ["13px", {"lineHeight": "19px", "fontWeight": "400"}], "metadata": ["12px", {"lineHeight": "18px", "fontWeight": "400"}], "financial-display": ["32px", {"lineHeight": "40px", "fontWeight": "600"}], "technical-id": ["12px", {"lineHeight": "18px", "fontWeight": "400"}]}, "transitionDuration": {"state-change": "150ms", "drawer-enter": "200ms"}, "transitionDelay": {"state-change": "0ms", "drawer-enter": "0ms"}, "transitionTimingFunction": {"state-change": "ease-out", "drawer-enter": "cubic-bezier(0.2, 0, 0, 1)"}}}}</script><script src="deps/lucide.js" defer></script><script src="prototype.js" defer></script></head>
+<body class="bg-canvas text-ink font-body antialiased" data-screen="imports">
+  <a href="#main-content" class="skip-link">Skip to main content</a><div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Charcoal Navigation Rail (verbatim shell) -->
+    <aside class="w-full lg:w-rail-width bg-rail text-on-rail lg:min-h-[1024px] flex flex-col justify-between shrink-0 border-b lg:border-b-0 lg:border-r border-border" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-context-height px-space-4 flex items-center gap-space-3 border-b border-rail-active">
+          <svg width="20" height="20" viewbox="0 0 20 20" fill="none" aria-hidden="true" class="shrink-0 text-rail-accent">
+            <line x1="4" y1="3" x2="4" y2="17" stroke="currentColor" stroke-width="1.75"></line>
+            <line x1="7" y1="5" x2="17" y2="5" stroke="currentColor" stroke-width="1.75"></line>
+            <line x1="7" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.75"></line>
+            <line x1="7" y1="15" x2="14" y2="15" stroke="currentColor" stroke-width="1.75"></line>
+          </svg>
+          <span data-design-text-token="subheading" class="font-subheading text-subheading font-semibold text-rail-text tracking-tight">DecomLedger</span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="p-space-3 flex flex-col gap-space-6">
+          <div class="flex flex-col gap-space-1">
+            <span data-design-text-token="metadata" class="px-space-3 py-space-1 font-metadata text-metadata font-medium text-rail-muted">Assurance</span>
+            <a href="overview.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted hover:bg-rail-active hover:text-rail-text font-body text-body transition-colors duration-state-change">
+              <i data-lucide="layout-list" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Overview</span>
+            </a>
+            <a href="funding.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted hover:bg-rail-active hover:text-rail-text font-body text-body transition-colors duration-state-change">
+              <i data-lucide="scale" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Funding &amp; obligations</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-space-1">
+            <span data-design-text-token="metadata" class="px-space-3 py-space-1 font-metadata text-metadata font-medium text-rail-muted">Asset records</span>
+            <a href="wells.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted hover:bg-rail-active hover:text-rail-text font-body text-body transition-colors duration-state-change">
+              <i data-lucide="layers" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Well register</span>
+            </a>
+            <a href="recovery.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted hover:bg-rail-active hover:text-rail-text font-body text-body transition-colors duration-state-change">
+              <i data-lucide="package-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Asset recovery</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-space-1">
+            <span data-design-text-token="metadata" class="px-space-3 py-space-1 font-metadata text-metadata font-medium text-rail-muted">Workspace</span>
+            <a href="imports.html" aria-current="page" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control bg-rail-active text-rail-text border-l-2 border-l-rail-accent font-body text-body font-medium">
+              <i data-lucide="folder-open" class="w-4 h-4 text-rail-accent shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Evidence &amp; imports</span>
+            </a>
+            <a href="reports.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted hover:bg-rail-active hover:text-rail-text font-body text-body transition-colors duration-state-change">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Reports</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-space-3 border-t border-rail-active">
+        <a href="settings.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted hover:bg-rail-active hover:text-rail-text font-body text-body transition-colors duration-state-change">
+          <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="body">Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Context Bar (verbatim shell) -->
+      <header class="h-context-height bg-surface border-b border-border px-space-6 flex items-center justify-between gap-space-4 shrink-0">
+        <div class="flex flex-wrap items-center gap-space-3">
+          <div class="flex items-center gap-space-2 px-space-3 py-space-1 rounded-control bg-surface-subtle border border-border">
+            <span data-design-text-token="metadata" class="font-metadata text-metadata text-muted">Portfolio:</span>
+            <span data-design-text-token="table" class="font-table text-table font-medium text-ink">Demo Field A-01</span>
+          </div>
+          <div class="flex items-center gap-space-2 px-space-3 py-space-1 rounded-control bg-surface-subtle border border-border">
+            <span data-design-text-token="table" class="font-table text-table font-medium text-ink">FY 2026</span>
+          </div>
+          <div class="flex items-center gap-space-2 px-space-3 py-space-1 rounded-control bg-surface-subtle border border-border">
+            <span data-design-text-token="table" class="font-table text-table font-medium text-ink">USD</span>
+          </div>
+          <span data-design-text-token="metadata" class="px-space-2 py-0.5 rounded-tag bg-surface-subtle border border-border font-metadata text-metadata text-secondary">Demo workspace</span>
+        </div>
+
+        <div class="flex items-center gap-space-4 shrink-0">
+          <span data-design-text-token="metadata" class="font-metadata text-metadata text-muted">As of 09 Dec 2026</span>
+          <div class="h-4 w-px bg-border" aria-hidden="true"></div>
+          <button type="button" class="flex items-center gap-space-2 text-ink hover:text-primary font-table text-table font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus rounded-control px-space-2 py-space-1">
+            <span data-design-text-token="table">A. Okafor</span>
+            <span data-design-text-token="metadata" class="font-metadata text-metadata text-muted font-normal">Reviewer</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-muted" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Import Validation Content -->
+      <main class="flex-1 p-gutter flex flex-col gap-space-6" id="main-content">
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-space-4">
+          <div class="flex flex-col gap-space-1">
+            <h1 data-design-text-token="page-title" class="font-title text-page-title text-ink">Evidence &amp; imports</h1>
+            <p data-design-text-token="body" class="font-body text-body text-secondary">Validate structured schedule and escrow imports before committing records • Demo workspace</p>
+          </div>
+          <div class="flex items-center gap-space-3 shrink-0">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-space-2 h-9 px-space-4 rounded-control bg-surface border border-control-border text-ink font-medium hover:bg-surface-subtle whitespace-nowrap">
+              <i data-lucide="download" class="w-4 h-4 text-secondary" aria-hidden="true"></i>
+              <span data-design-text-token="body" class="font-body text-body font-medium">Download errors (CSV)</span>
+            </button>
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex items-center justify-center h-9 px-space-4 rounded-control bg-surface-subtle border border-border text-secondary font-medium cursor-not-allowed whitespace-nowrap">
+              <span data-design-text-token="body" class="font-body text-body font-medium">Confirm import (2 rows)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 6-Step Import Progress Bar -->
+        <nav aria-label="Import workflow steps" class="bg-surface border border-border rounded-panel p-space-4">
+          <ol class="grid grid-cols-2 sm:grid-cols-6 gap-space-3 font-table text-table">
+            <li class="flex items-center gap-space-2 text-success font-medium">
+              <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="table">1. Choose file</span>
+            </li>
+            <li class="flex items-center gap-space-2 text-success font-medium">
+              <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="table">2. Map fields</span>
+            </li>
+            <li class="flex items-center gap-space-2 text-primary font-semibold">
+              <i data-lucide="alert-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="table">3. Validate</span>
+            </li>
+            <li class="flex items-center gap-space-2 text-ink font-medium">
+              <span class="w-4 h-4 rounded-full border border-control-border inline-flex items-center justify-center font-metadata text-metadata">4</span>
+              <span data-design-text-token="table">4. Preview</span>
+            </li>
+            <li class="flex items-center gap-space-2 text-muted">
+              <span class="w-4 h-4 rounded-full border border-border inline-flex items-center justify-center font-metadata text-metadata">5</span>
+              <span data-design-text-token="table">5. Confirm</span>
+            </li>
+            <li class="flex items-center gap-space-2 text-muted">
+              <span class="w-4 h-4 rounded-full border border-border inline-flex items-center justify-center font-metadata text-metadata">6</span>
+              <span data-design-text-token="table">6. Receipt</span>
+            </li>
+          </ol>
+        </nav>
+
+        <!-- Validation Summary Banner -->
+        <div role="status" class="bg-warning-soft border border-warning rounded-panel p-space-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-space-3">
+          <div class="flex items-start gap-space-3">
+            <i data-lucide="alert-triangle" class="w-5 h-5 text-warning shrink-0 mt-0.5" aria-hidden="true"></i>
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="subheading" class="font-subheading text-subheading text-ink">Your import has 2 rows to correct or exclude before confirming</span>
+              <span data-design-text-token="table" class="font-table text-table text-secondary">Source: demo_field_a01_escrow_fy2026.csv (Sheet 1, 4 rows) • 2 valid, 1 duplicate candidate, 1 incompatible currency</span>
+            </div>
+          </div>
+          <span data-design-text-token="metadata" class="font-metadata text-metadata text-warning font-medium shrink-0">Invalid rows are never silently dropped</span>
+        </div>
+
+        <!-- Validation Preview Table -->
+        <section aria-labelledby="preview-heading" class="flex flex-col gap-space-3">
+          <div class="flex items-center justify-between">
+            <h2 id="preview-heading" data-design-text-token="section-title" class="font-title text-section-title text-ink">Row-level validation preview</h2>
+            <span data-design-text-token="metadata" class="font-metadata text-metadata text-muted">2 ready • 2 require action</span>
+          </div>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-border rounded-panel overflow-x-auto" role="region" aria-label="Import validation preview table">
+            <table class="w-full border-collapse text-left">
+              <thead class="bg-surface-subtle border-b border-border">
+                <tr class="h-10">
+                  <th scope="col" class="px-space-4 font-metadata text-metadata font-medium text-secondary">
+                    <span data-design-text-token="metadata">Row</span>
+                  </th>
+                  <th scope="col" class="px-space-4 font-metadata text-metadata font-medium text-secondary">
+                    <span data-design-text-token="metadata">Obligation ID</span>
+                  </th>
+                  <th scope="col" class="px-space-4 font-metadata text-metadata font-medium text-secondary">
+                    <span data-design-text-token="metadata">JV partner</span>
+                  </th>
+                  <th scope="col" class="px-space-4 font-metadata text-metadata font-medium text-secondary text-right">
+                    <span data-design-text-token="metadata">Amount</span>
+                  </th>
+                  <th scope="col" class="px-space-4 font-metadata text-metadata font-medium text-secondary">
+                    <span data-design-text-token="metadata">Currency</span>
+                  </th>
+                  <th scope="col" class="px-space-4 font-metadata text-metadata font-medium text-secondary">
+                    <span data-design-text-token="metadata">Validation status</span>
+                  </th>
+                  <th scope="col" class="px-space-4 font-metadata text-metadata font-medium text-secondary">
+                    <span data-design-text-token="metadata">Resolution</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="h-11 hover:bg-surface-subtle">
+                  <td class="px-space-4 font-technical text-technical-id text-muted">
+                    <span data-design-text-token="technical-id">Row 14</span>
+                  </td>
+                  <td class="px-space-4 font-technical text-technical-id font-medium text-ink">
+                    <span data-design-text-token="technical-id">DL-001</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink">
+                    <span data-design-text-token="table">Partner A</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink text-right tabular-nums">
+                    <span data-design-text-token="table">600,000</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink">
+                    <span data-design-text-token="table">USD</span>
+                  </td>
+                  <td class="px-space-4">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-tag bg-success-soft text-on-success-soft font-metadata text-metadata font-medium whitespace-nowrap">
+                      <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      <span data-design-text-token="metadata">Valid</span>
+                    </span>
+                  </td>
+                  <td class="px-space-4 font-metadata text-metadata text-muted">
+                    <span data-design-text-token="metadata">Ready to import</span>
+                  </td>
+                </tr>
+
+                <tr class="h-11 hover:bg-surface-subtle">
+                  <td class="px-space-4 font-technical text-technical-id text-muted">
+                    <span data-design-text-token="technical-id">Row 15</span>
+                  </td>
+                  <td class="px-space-4 font-technical text-technical-id font-medium text-ink">
+                    <span data-design-text-token="technical-id">DL-002</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink">
+                    <span data-design-text-token="table">Partner B</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink text-right tabular-nums">
+                    <span data-design-text-token="table">500,000</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink">
+                    <span data-design-text-token="table">USD</span>
+                  </td>
+                  <td class="px-space-4">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-tag bg-success-soft text-on-success-soft font-metadata text-metadata font-medium whitespace-nowrap">
+                      <i data-lucide="check-circle-2" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      <span data-design-text-token="metadata">Valid</span>
+                    </span>
+                  </td>
+                  <td class="px-space-4 font-metadata text-metadata text-muted">
+                    <span data-design-text-token="metadata">Ready to import</span>
+                  </td>
+                </tr>
+
+                <tr class="h-11 bg-surface border-l-2 border-l-warning">
+                  <td class="px-space-4 font-technical text-technical-id text-ink">
+                    <span data-design-text-token="technical-id">Row 16</span>
+                  </td>
+                  <td class="px-space-4 font-technical text-technical-id font-medium text-ink">
+                    <span data-design-text-token="technical-id">DL-001</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink">
+                    <span data-design-text-token="table">Partner A</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink text-right tabular-nums">
+                    <span data-design-text-token="table">600,000</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink">
+                    <span data-design-text-token="table">USD</span>
+                  </td>
+                  <td class="px-space-4">
+                    <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-tag bg-warning-soft text-on-warning-soft font-metadata text-metadata font-medium whitespace-nowrap">
+                      <i data-lucide="alert-circle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      <span data-design-text-token="metadata">Duplicate candidate</span>
+                    </span>
+                  </td>
+                  <td class="px-space-4">
+                    <button type="button" class="px-space-2 py-0.5 rounded-control bg-surface border border-control-border font-metadata text-metadata font-medium text-ink hover:bg-canvas whitespace-nowrap">
+                      <span data-design-text-token="metadata">Exclude duplicate</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr class="h-11 bg-surface border-l-2 border-l-danger">
+                  <td class="px-space-4 font-technical text-technical-id text-ink">
+                    <span data-design-text-token="technical-id">Row 17</span>
+                  </td>
+                  <td class="px-space-4 font-technical text-technical-id font-medium text-ink">
+                    <span data-design-text-token="technical-id">DL-002</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink">
+                    <span data-design-text-token="table">Partner B</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table text-ink text-right tabular-nums">
+                    <span data-design-text-token="table">150,000,000</span>
+                  </td>
+                  <td class="px-space-4 font-table text-table font-medium text-danger">
+                    <span data-design-text-token="table">NGN</span>
+                  </td>
+                  <td class="px-space-4">
+                    <span data-component-id="badge-danger" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-tag bg-danger-soft text-on-danger-soft font-metadata text-metadata font-medium whitespace-nowrap">
+                      <i data-lucide="file-warning" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      <span data-design-text-token="metadata">Currency mismatch</span>
+                    </span>
+                  </td>
+                  <td class="px-space-4">
+                    <button type="button" class="px-space-2 py-0.5 rounded-control bg-surface border border-control-border font-metadata text-metadata font-medium text-ink hover:bg-canvas whitespace-nowrap">
+                      <span data-design-text-token="metadata">Correct row</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+
+</body></html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asset recovery — AR-001 detail — DecomLedger</title>
+
+
+
+
+
+<link rel="icon" href="decomledger-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="deps/local-plex.css"><link rel="stylesheet" href="prototype.css"><script src="deps/tailwind.js?plugins=forms,container-queries"></script><script>tailwind.config = {"darkMode": "class", "theme": {"extend": {"colors": {"canvas": "#F6F5F1", "surface": "#FFFFFF", "on-surface": "#222421", "surface-subtle": "#F0EFEB", "ink": "#222421", "secondary": "#51554F", "muted": "#656A63", "rail": "#242522", "on-rail": "#E7E6E0", "rail-text": "#E7E6E0", "rail-muted": "#B8BBB4", "rail-active": "#373832", "rail-accent": "#D99C70", "primary": "#8A4529", "on-primary": "#FFFFFF", "primary-hover": "#71371F", "primary-soft": "#F5E7DD", "on-primary-soft": "#222421", "border": "#DADAD3", "control-border": "#777B72", "success": "#286442", "on-success": "#FFFFFF", "success-soft": "#E6F0E8", "on-success-soft": "#286442", "warning": "#875511", "on-warning": "#FFFFFF", "warning-soft": "#FBF0DB", "on-warning-soft": "#875511", "danger": "#A33232", "on-danger": "#FFFFFF", "danger-soft": "#F9E8E6", "on-danger-soft": "#A33232", "info": "#345D86", "on-info": "#FFFFFF", "info-soft": "#E8EFF6", "on-info-soft": "#345D86", "focus": "#345D86"}, "borderRadius": {"control": "4px", "panel": "6px", "tag": "2px", "full": "9999px"}, "spacing": {"space-1": "4px", "space-2": "8px", "space-3": "12px", "space-4": "16px", "space-6": "24px", "space-8": "32px", "space-12": "48px", "rail-width": "224px", "context-height": "56px", "gutter": "28px"}, "fontFamily": {"title": ["\"IBM Plex Sans\"", "sans-serif"], "subheading": ["\"IBM Plex Sans\"", "sans-serif"], "body": ["\"IBM Plex Sans\"", "sans-serif"], "table": ["\"IBM Plex Sans\"", "sans-serif"], "metadata": ["\"IBM Plex Sans\"", "sans-serif"], "display": ["\"IBM Plex Sans\"", "sans-serif"], "technical": ["\"IBM Plex Mono\"", "sans-serif"]}, "fontSize": {"page-title": ["28px", {"lineHeight": "36px", "fontWeight": "600"}], "section-title": ["18px", {"lineHeight": "26px", "fontWeight": "600"}], "subheading": ["15px", {"lineHeight": "22px", "fontWeight": "600"}], "body": ["14px", {"lineHeight": "21px", "fontWeight": "400"}], "table": ["13px", {"lineHeight": "19px", "fontWeight": "400"}], "metadata": ["12px", {"lineHeight": "18px", "fontWeight": "400"}], "financial-display": ["32px", {"lineHeight": "40px", "fontWeight": "600"}], "technical-id": ["12px", {"lineHeight": "18px", "fontWeight": "400"}]}, "transitionDuration": {"state-change": "150ms", "drawer-enter": "200ms"}, "transitionDelay": {"state-change": "0ms", "drawer-enter": "0ms"}, "transitionTimingFunction": {"state-change": "ease-out", "drawer-enter": "cubic-bezier(0.2, 0, 0, 1)"}}}}</script><script src="deps/lucide.js" defer></script><script src="prototype.js" defer></script></head>
+<body class="bg-canvas text-ink font-body antialiased" data-screen="recovery-detail">
+  <a href="#main-content" class="skip-link">Skip to main content</a><div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Charcoal Navigation Rail (verbatim shell) -->
+    <aside class="w-full lg:w-rail-width bg-rail text-on-rail lg:min-h-[1024px] flex flex-col justify-between shrink-0 border-b lg:border-b-0 lg:border-r border-border" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-context-height px-space-4 flex items-center gap-space-3 border-b border-rail-active">
+          <svg width="20" height="20" viewbox="0 0 20 20" fill="none" aria-hidden="true" class="shrink-0 text-rail-accent">
+            <line x1="4" y1="3" x2="4" y2="17" stroke="currentColor" stroke-width="1.75"></line>
+            <line x1="7" y1="5" x2="17" y2="5" stroke="currentColor" stroke-width="1.75"></line>
+            <line x1="7" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.75"></line>
+            <line x1="7" y1="15" x2="14" y2="15" stroke="currentColor" stroke-width="1.75"></line>
+          </svg>
+          <span data-design-text-token="subheading" class="font-subheading text-subheading font-semibold text-rail-text tracking-tight">DecomLedger</span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="p-space-3 flex flex-col gap-space-6">
+          <div class="flex flex-col gap-space-1">
+            <span data-design-text-token="metadata" class="px-space-3 py-space-1 font-metadata text-metadata font-medium text-rail-muted">Assurance</span>
+            <a href="overview.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted hover:bg-rail-active hover:text-rail-text font-body text-body transition-colors duration-state-change">
+              <i data-lucide="layout-list" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Overview</span>
+            </a>
+            <a href="funding.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted hover:bg-rail-active hover:text-rail-text font-body text-body transition-colors duration-state-change">
+              <i data-lucide="scale" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Funding &amp; obligations</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-space-1">
+            <span data-design-text-token="metadata" class="px-space-3 py-space-1 font-metadata text-metadata font-medium text-rail-muted">Asset records</span>
+            <a href="wells.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted hover:bg-rail-active hover:text-rail-text font-body text-body transition-colors duration-state-change">
+              <i data-lucide="layers" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Well register</span>
+            </a>
+            <a href="recovery.html" aria-current="page" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control bg-rail-active text-rail-text border-l-2 border-l-rail-accent font-body text-body font-medium">
+              <i data-lucide="package-check" class="w-4 h-4 text-rail-accent shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Asset recovery</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-space-1">
+            <span data-design-text-token="metadata" class="px-space-3 py-space-1 font-metadata text-metadata font-medium text-rail-muted">Workspace</span>
+            <a href="imports.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted hover:bg-rail-active hover:text-rail-text font-body text-body transition-colors duration-state-change">
+              <i data-lucide="folder-open" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Evidence &amp; imports</span>
+            </a>
+            <a href="reports.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted hover:bg-rail-active hover:text-rail-text font-body text-body transition-colors duration-state-change">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span data-design-text-token="body">Reports</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-space-3 border-t border-rail-active">
+        <a href="settings.html" class="flex items-center gap-space-3 px-space-3 py-space-2 rounded-control text-rail-muted hover:bg-rail-active hover:text-rail-text font-body text-body transition-colors duration-state-change">
+          <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="body">Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-context-height bg-surface border-b border-border px-space-6 flex items-center justify-between gap-space-4 shrink-0">
+        <div class="flex flex-wrap items-center gap-space-3">
+          <div class="flex items-center gap-space-2 px-space-3 py-space-1 rounded-control bg-surface-subtle border border-border">
+            <span data-design-text-token="metadata" class="font-metadata text-metadata text-muted">Portfolio:</span>
+            <span data-design-text-token="table" class="font-table text-table font-medium text-ink">Demo Field A-01</span>
+          </div>
+          <div class="flex items-center gap-space-2 px-space-3 py-space-1 rounded-control bg-surface-subtle border border-border">
+            <span data-design-text-token="table" class="font-table text-table font-medium text-ink">FY 2026</span>
+          </div>
+          <div class="flex items-center gap-space-2 px-space-3 py-space-1 rounded-control bg-surface-subtle border border-border">
+            <span data-design-text-token="table" class="font-table text-table font-medium text-ink">USD</span>
+          </div>
+          <span data-design-text-token="metadata" class="px-space-2 py-0.5 rounded-tag bg-surface-subtle border border-border font-metadata text-metadata text-secondary">Demo workspace</span>
+        </div>
+
+        <div class="flex items-center gap-space-4 shrink-0">
+          <span data-design-text-token="metadata" class="font-metadata text-metadata text-muted">As of 09 Dec 2026</span>
+          <div class="h-4 w-px bg-border" aria-hidden="true"></div>
+          <button type="button" class="flex items-center gap-space-2 text-ink hover:text-primary font-table text-table font-medium rounded-control px-space-2 py-space-1">
+            <span data-design-text-token="table">A. Okafor</span>
+            <span data-design-text-token="metadata" class="font-metadata text-metadata text-muted font-normal">Reviewer</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-muted" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter flex flex-col gap-space-6 max-w-5xl" id="main-content">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-space-4">
+          <div class="flex flex-col gap-space-1">
+            <a href="recovery.html" class="inline-flex items-center gap-space-1 font-metadata text-metadata text-primary hover:underline w-fit">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="metadata">Back to Asset recovery</span>
+            </a>
+            <div class="flex items-center gap-space-3">
+              <h1 data-design-text-token="page-title" class="font-title text-page-title text-ink">AR-001 • Pumps (Field A-01)</h1>
+              <span class="px-space-2 py-0.5 rounded-tag bg-surface-subtle text-secondary border border-border font-metadata text-metadata font-medium whitespace-nowrap">Estimated</span>
+            </div>
+          </div>
+          <button type="button" class="inline-flex items-center justify-center h-9 px-space-4 rounded-control bg-primary text-on-primary font-body text-body font-medium hover:bg-primary-hover whitespace-nowrap">
+            <span data-design-text-token="body">Record assessment</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-space-6">
+          <!-- Net Recovery Calculation -->
+          <section aria-labelledby="ar-calc" class="bg-surface border border-border rounded-panel p-space-6 flex flex-col gap-space-4">
+            <h2 id="ar-calc" data-design-text-token="section-title" class="font-title text-section-title text-ink">Recovery estimate breakdown</h2>
+            <div class="flex flex-col gap-space-2 font-table text-table">
+              <div class="flex justify-between">
+                <span data-design-text-token="table" class="text-secondary">Estimated gross value</span>
+                <span data-design-text-token="table" class="text-ink tabular-nums">$165,000</span>
+              </div>
+              <div class="flex justify-between">
+                <span data-design-text-token="table" class="text-secondary">Refurbishment &amp; transport costs</span>
+                <span data-design-text-token="table" class="text-secondary tabular-nums">−$35,000</span>
+              </div>
+              <div class="flex justify-between">
+                <span data-design-text-token="table" class="text-secondary">Handling &amp; disposal allowance</span>
+                <span data-design-text-token="table" class="text-secondary tabular-nums">−$10,000</span>
+              </div>
+              <div class="flex justify-between border-t border-border pt-space-2 font-medium">
+                <span data-design-text-token="table" class="text-ink">Estimated net recovery</span>
+                <span data-design-text-token="table" class="text-ink tabular-nums">$120,000</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-space-3 pt-space-3 border-t border-border font-metadata text-metadata">
+              <div class="flex flex-col">
+                <span data-design-text-token="metadata" class="text-muted">Approved value</span>
+                <span data-design-text-token="table" class="font-table text-table font-medium text-ink tabular-nums">$0</span>
+              </div>
+              <div class="flex flex-col">
+                <span data-design-text-token="metadata" class="text-muted">Realized proceeds</span>
+                <span data-design-text-token="table" class="font-table text-table font-medium text-ink tabular-nums">$0</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Ownership & Restrictions -->
+          <section aria-labelledby="ar-owner" class="bg-surface border border-border rounded-panel p-space-6 flex flex-col gap-space-4">
+            <h2 id="ar-owner" data-design-text-token="section-title" class="font-title text-section-title text-ink">Ownership &amp; disposition check</h2>
+            <dl class="flex flex-col gap-space-3 font-table text-table">
+              <div class="flex justify-between gap-space-4">
+                <dt class="text-secondary">Legal owner</dt>
+                <dd class="text-ink font-medium">JV Field A-01</dd>
+              </div>
+              <div class="flex justify-between gap-space-4">
+                <dt class="text-secondary">Reported condition</dt>
+                <dd class="text-ink">Serviceable (uninspected)</dd>
+              </div>
+              <div class="flex justify-between gap-space-4">
+                <dt class="text-secondary">Proposed option</dt>
+                <dd class="text-ink">Refurbish &amp; transfer</dd>
+              </div>
+              <div class="flex justify-between gap-space-4">
+                <dt class="text-secondary">Ownership / JV restriction</dt>
+                <dd class="text-warning font-medium">Pending JV partner sign-off</dd>
+              </div>
+            </dl>
+            <p data-design-text-token="metadata" class="font-metadata text-metadata text-muted pt-space-3 border-t border-border">
+              Estimate only; does not authorize disposition or offset statutory funding obligations.
+            </p>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
