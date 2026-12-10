@@ -7,3 +7,6 @@ dist/
 !.env.example
 supabase/.temp/
 .DS_Store
+.next/
+next-env.d.ts
+*.tsbuildinfo
