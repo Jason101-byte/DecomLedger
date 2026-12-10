@@ -410,91 +410,9 @@ function setupEvidence() {
   button("Download DEMO file")?.addEventListener("click", () => csvDownload("DEMO-" + slug + ".csv", [fields, ...csvRows]));
 }
 
-function setupImports() {
-  const rows = all("tbody tr");
-  const submit = $('[data-component-id="button-primary-disabled"]');
-  const notice = $("main > div[role='status']");
-  const summary = $("#preview-heading").nextElementSibling;
-  const entries = [
-    { resolution: "ready" }, { resolution: "ready" },
-    { resolution: "pending", issue: "Duplicate candidate" },
-    { resolution: "pending", issue: "Currency mismatch", amount: 150000000, currency: "NGN" },
-  ];
-  let receipt = false;
-  function render() {
-    const count = state => entries.filter(item => item.resolution === state).length;
-    const ready = count("ready"), excluded = count("excluded"), pending = count("pending");
-    submit.disabled = receipt || pending > 0;
-    submit.className = "control primary-control";
-    submit.textContent = receipt ? "Import confirmed" : "Confirm demo import (" + ready + " rows)";
-    write('[data-design-text-token="subheading"]', receipt ? "Demo import receipt"
-      : pending ? pending + (pending === 1 ? " row requires action" : " rows require action") + " before confirmation"
-      : "Validation complete", notice);
-    write('[data-design-text-token="table"]', receipt
-      ? ready + " imported · " + excluded + " excluded · 0 failed in this demo. Ledger balances are separate."
-      : "Escrow import · 4 source rows · Original amounts are retained in the demo fixture.", notice);
-    summary.textContent = ready + " ready · " + excluded + " excluded · " + pending + " unresolved";
-    entries.forEach((item, index) => {
-      if (index < 2) return;
-      const cells = all("td", rows[index]);
-      if (item.correctedAmount !== undefined) {
-        cells[3].textContent = number(item.correctedAmount);
-        cells[4].textContent = "USD";
-        cells[4].classList.remove("text-danger");
-      }
-      const resolved = item.resolution !== "pending";
-      if (resolved) {
-        const style = item.resolution === "excluded" ? "status-removed" : "status-valid";
-        cells[5].replaceChildren(el("span", item.resolution === "excluded" ? "Excluded" : "Validated USD", "status-pill " + style));
-        cells[6].replaceChildren(el("span", item.reference, "prototype-note"));
-      }
-    });
-  }
-  button("Exclude duplicate").onclick = () => showDialog("Exclude duplicate · row 16", "Row 16 matches the amount, currency, and obligation on row 14.", [
-    { label: "Exclusion reason", name: "reason" },
-  ], "Exclude row", ({ reason }) => {
-    entries[2] = { resolution: "excluded", reference: "Duplicate of row 14 · " + reason };
-    render();
-  });
-  const correction = button("Correct row");
-  correction.textContent = "Resolve currency mismatch";
-  correction.onclick = () => showDialog("Resolve currency mismatch · row 17", "The source shows 150,000,000 NGN. Enter an independently verified USD amount and its source reference. This demo does not convert currencies.", [
-    { label: "Verified amount (USD)", name: "amount", type: "number" },
-    { label: "USD source reference", name: "reference" },
-  ], "Validate correction", ({ amount, reference }) => {
-    const value = Number(amount);
-    if (!Number.isFinite(value) || value <= 0) return "Enter a positive USD amount.";
-    if (reference.length < 3) return "Enter a source reference for the verified USD amount.";
-    if (value === 500000) return "This amount matches row 15. Exclude this row if the source confirms a duplicate.";
-    entries[3] = { resolution: "ready", correctedAmount: value, reference: "USD source: " + reference + " · Original: 150,000,000 NGN" };
-    render();
-  });
-  const exclusion = el("button", "Exclude row", "control");
-  exclusion.type = "button";
-  correction.parentElement.append(" ", exclusion);
-  exclusion.onclick = () => showDialog("Exclude incompatible currency · row 17", "The original NGN row will remain in the source file and its exclusion will be recorded in the demo receipt.", [
-    { label: "Exclusion reason", name: "reason" },
-  ], "Exclude row", ({ reason }) => {
-    entries[3] = { resolution: "excluded", reference: reason + " · Original: 150,000,000 NGN" };
-    render();
-  });
-  submit.addEventListener("click", () => {
-    if (entries.some(item => item.resolution === "pending")) return;
-    receipt = true;
-    render();
-  });
-  button("Download errors (CSV)").onclick = () => csvDownload("DEMO-validation-errors.csv", [
-    ["Source row", "Obligation", "Original amount", "Currency", "Issue", "Resolution"],
-    [16, "DL-001", 600000, "USD", "Duplicate candidate", entries[2].resolution],
-    [17, "DL-002", 150000000, "NGN", "Currency mismatch", entries[3].resolution],
-  ]);
-  render();
-}
-
 setupShell();
 if (["index", "overview-mobile"].includes(screen)) setupOverview();
 if (screen === "funding") setupFunding();
 if (screen === "obligation") setupMobileRecord();
 if (screen === "evidence") setupEvidence();
-if (screen === "imports") setupImports();
 window.lucide?.createIcons();

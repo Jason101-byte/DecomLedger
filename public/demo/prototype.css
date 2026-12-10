@@ -120,6 +120,32 @@ body[data-screen],
 [data-screen] .status-valid { background: #e6f0e8; color: #286442; }
 [data-screen] .status-removed { background: #f0efeb; color: #51554f; }
 [data-screen] .status-open { background: #fbf0db; color: #875511; }
+[data-screen] .status-invalid { background: #f9e8e6; color: #a33232; }
+
+[data-screen="imports"] .scope-bar,
+[data-screen="import-mapping"] .scope-bar {
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 56px;
+  gap: 8px 12px;
+  padding-block: 8px;
+}
+[data-screen="imports"] .scope-bar > div,
+[data-screen="import-mapping"] .scope-bar > div { flex-wrap: wrap; max-width: 100%; }
+.import-flow { grid-template-columns: minmax(0, 1fr); }
+.import-flow > section { min-width: 0; }
+.import-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.import-link { display: inline-flex; align-items: center; }
+.import-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); gap: 6px; }
+.import-step { display: flex; align-items: center; gap: 8px; padding: 7px; border-radius: 6px; color: var(--workspace-muted); font-size: 13px; }
+.import-step[data-state="complete"] { color: #286442; }
+.import-step[aria-current="step"] { background: var(--active-pink); color: var(--active-ink); font-weight: 600; }
+.import-step-marker { display: grid; place-items: center; flex: 0 0 20px; height: 20px; border: 1px solid currentColor; border-radius: 50%; }
+.import-notice[data-blocked="true"] { background: #fbf0db; border-color: #875511; }
+.import-table :is(th, td) { padding: 8px 12px; vertical-align: top; }
+.import-note { overflow-wrap: anywhere; }
+.import-flow select.control { padding-inline-end: 28px; }
+.import-receipt-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr)); gap: 8px; }
 @media (max-width: 1349px) {
   [data-screen="funding"] main { flex-direction: column; }
   [data-screen="funding"] [aria-labelledby="inspector-title"] { width: 100%; border-top: 1px solid #dadad3; border-left: 0; }
