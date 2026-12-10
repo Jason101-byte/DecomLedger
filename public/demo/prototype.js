@@ -53,6 +53,26 @@ function go(label, target) {
   button(label)?.addEventListener("click", () => { location.href = target; });
 }
 
+function wireMenu(toggle, nav) {
+  const setOpen = open => {
+    nav.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+  };
+  toggle.setAttribute("aria-controls", nav.id);
+  setOpen(false);
+  toggle.addEventListener("click", () => setOpen(nav.hidden));
+  for (const control of [toggle, nav]) {
+    control.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !nav.hidden) {
+        event.preventDefault();
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+}
+
 function setupShell() {
   const rail = $("aside:has(nav[aria-label='Primary navigation'])");
   if (rail) {
@@ -62,7 +82,7 @@ function setupShell() {
       const brandBar = oldMark.parentElement;
       const brand = el("a", "", brandBar.className);
       const mark = el("img", "", "w-6 h-6 shrink-0");
-      mark.src = "decomledger-mark-reverse.svg";
+      mark.src = "decomledger-mark.svg";
       mark.alt = "";
       brand.href = "index.html";
       brand.setAttribute("aria-label", "DecomLedger home");
@@ -71,16 +91,16 @@ function setupShell() {
       brandBar.replaceWith(brand);
     }
     const links = all("a[href$='.html']", rail);
-    const top = el("div", "", "mobile-menu");
+    const top = el("div", "", "mobile-menu mobile-menu-bar");
     const brand = el("strong", "DecomLedger");
-    const toggle = el("button", "Menu");
+    const toggle = el("button", "", "menu-toggle");
+    const icon = el("span", "", "menu-icon");
     toggle.type = "button";
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-controls", "mobile-navigation");
+    icon.setAttribute("aria-hidden", "true");
+    toggle.append(icon);
     const nav = el("nav", "", "mobile-nav");
     nav.id = "mobile-navigation";
     nav.setAttribute("aria-label", "Mobile navigation");
-    nav.hidden = true;
     for (const source of links) {
       const link = el("a", source.getAttribute("aria-label") || normalized(source));
       link.href = source.getAttribute("href");
@@ -89,10 +109,7 @@ function setupShell() {
     }
     top.append(brand, toggle);
     rail.parentElement.before(top, nav);
-    toggle.addEventListener("click", () => {
-      nav.hidden = !nav.hidden;
-      toggle.setAttribute("aria-expanded", String(!nav.hidden));
-    });
+    wireMenu(toggle, nav);
     const scope = $("header.h-context-height");
     scope?.classList.add("scope-bar");
     const userControl = $("header button:has([data-lucide='chevron-down'])");
@@ -122,22 +139,19 @@ function setupOverview() {
       if (normalized(row).includes(record.partner)) write("[role='status'] span", reviewState(record.id), row);
     }
   }
-  const menu = $("button[aria-label='Open navigation menu']");
+  const menu = $("header .menu-toggle");
   if (menu) {
     const nav = el("nav", "", "mobile-nav");
     nav.id = "mobile-overview-navigation";
-    nav.hidden = true;
     nav.setAttribute("aria-label", "Mobile navigation");
     for (const [label, page] of [["Overview", "overview"], ["Funding & obligations", "funding"], ["Well register", "wells"], ["Evidence & imports", "imports"], ["Reports", "reports"]]) {
-      const link = el("a", label); link.href = url(page); nav.append(link);
+      const link = el("a", label);
+      link.href = url(page);
+      if (page === "overview") link.setAttribute("aria-current", "page");
+      nav.append(link);
     }
     $("header").after(nav);
-    menu.setAttribute("aria-controls", nav.id);
-    menu.setAttribute("aria-expanded", "false");
-    menu.addEventListener("click", () => {
-      nav.hidden = !nav.hidden;
-      menu.setAttribute("aria-expanded", String(!nav.hidden));
-    });
+    wireMenu(menu, nav);
   }
 }
 
@@ -209,15 +223,19 @@ function setupRecordView(container, record, scope, refresh) {
     history.append(list);
   }
   const dates = [
-    ["Matched escrow deposit (" + money(record.paid) + ") • System", "09 Dec, 09:42 WAT"],
-    ["Imported approved schedule (" + money(record.required) + ") • A. Okafor", "09 Dec, 09:15 WAT"],
+    ["Matched escrow deposit (" + money(record.paid) + ") • System", "09 Dec, 09:42 WAT", "2026-12-09T09:42:00+01:00"],
+    ["Imported approved schedule (" + money(record.required) + ") • A. Okafor", "09 Dec, 09:15 WAT", "2026-12-09T09:15:00+01:00"],
   ];
   const recent = [...(demoReviews[record.id] || [])].reverse().map(item => [
-    item.state + " • A. Okafor — " + item.note, new Date(item.time).toLocaleString("en-GB", { timeZone: "Africa/Lagos" }) + " WAT",
+    item.state + " • A. Okafor — " + item.note,
+    new Date(item.time).toLocaleString("en-GB", { timeZone: "Africa/Lagos" }) + " WAT",
+    item.time,
   ]);
-  list.replaceChildren(...[...recent, ...dates].map(([label, date]) => {
+  list.replaceChildren(...[...recent, ...dates].map(([label, date, timestamp]) => {
     const item = el("li", "", "flex items-start justify-between gap-space-3");
-    item.append(el("span", label, "text-secondary"), el("span", date, "text-muted shrink-0"));
+    const time = el("time", date, "entry-date text-muted shrink-0 tabular-nums");
+    time.dateTime = timestamp;
+    item.append(el("span", label, "entry-description text-secondary"), time);
     return item;
   }));
   for (const [label, state] of [["Record review", "Reviewed"], ["Request evidence", "Awaiting evidence"]]) {
@@ -244,10 +262,12 @@ function setupFunding() {
   let active = byId(query.get("obligation"));
   const rows = all("tbody tr");
   const search = $("input[type=search]");
-  const filterBar = $('[role="tablist"]');
+  const filterBar = $('[aria-label="Review state views"]');
   const filters = ["All", "Needs review", "Awaiting evidence", "Reviewed"];
   const tabs = all("button", filterBar);
-  filterBar.setAttribute("role", "group");
+  const rowCount = $("#funding-row-count");
+  const filteredTotals = $("#funding-filtered-totals");
+  const emphasis = value => el("strong", String(value));
   const selectedStatus = query.get("status");
   let state = filters.includes(selectedStatus) ? selectedStatus : "All";
   search.value = query.get("q") || "";
@@ -299,10 +319,7 @@ function setupFunding() {
     const shown = records.filter(visible);
     tabs.forEach((tab, index) => {
       const name = filters[index];
-      tab.removeAttribute("role");
-      tab.removeAttribute("aria-selected");
       tab.setAttribute("aria-pressed", String(state === name));
-      tab.classList.toggle("bg-primary-soft", state === name);
       tab.textContent = name + " (" + records.filter(record => name === "All" || reviewState(record.id) === name).length + ")";
     });
     rows.forEach((row, index) => {
@@ -322,9 +339,19 @@ function setupFunding() {
     selectAll.checked = !!shown.length && selected.length === shown.length;
     selectAll.indeterminate = selected.length > 0 && selected.length < shown.length;
     const totals = (field) => shown.reduce((sum, record) => sum + field(record), 0);
-    const meta = $(".tabular-nums", rows[0]).closest("table").parentElement.nextElementSibling;
-    meta.children[0].textContent = shown.length ? "Showing " + shown.length + " of 2 obligations · " + selected.length + " selected" : "No obligations match these filters.";
-    meta.children[1].textContent = "Filtered totals: " + money(totals(r => r.required)) + " required · " + money(totals(r => r.paid)) + " paid · " + money(totals(difference)) + " outstanding";
+    if (shown.length) {
+      rowCount.replaceChildren(
+        "Showing ", emphasis(shown.length), " of ", emphasis(records.length),
+        " obligations · ", emphasis(selected.length), " selected",
+      );
+    } else {
+      rowCount.textContent = "No obligations match these filters.";
+    }
+    filteredTotals.replaceChildren(
+      "Filtered totals: ", emphasis(money(totals(r => r.required))), " required · ",
+      emphasis(money(totals(r => r.paid))), " paid · ",
+      emphasis(money(totals(difference))), " outstanding",
+    );
     button("Export selection").disabled = !selected.length;
     panel.hidden = !active;
     if (active) setupRecordView(panel, active, scope, refresh);

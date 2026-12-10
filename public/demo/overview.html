@@ -128,19 +128,19 @@
         <!-- Horizontal Ruled Summary Strip -->
         <section aria-label="FY 2026 funding summary" class="bg-surface border border-border rounded-panel grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
           <div class="p-space-6 flex flex-col gap-space-1">
-            <span data-design-text-token="metadata" class="font-metadata text-metadata font-medium text-secondary">Required this period</span>
+            <span data-design-text-token="metadata" class="metric-label font-metadata text-secondary">Required this period</span>
             <span data-design-text-token="financial-display" class="font-display text-financial-display text-ink tabular-nums">$1,500,000</span>
             <span data-design-text-token="metadata" class="font-metadata text-metadata text-muted">Approved schedule • Field A-01 (FY 2026)</span>
           </div>
 
           <div class="p-space-6 flex flex-col gap-space-1">
-            <span data-design-text-token="metadata" class="font-metadata text-metadata font-medium text-secondary">Eligible paid</span>
+            <span data-design-text-token="metadata" class="metric-label font-metadata text-secondary">Eligible paid</span>
             <span data-design-text-token="financial-display" class="font-display text-financial-display text-ink tabular-nums">$1,100,000</span>
             <span data-design-text-token="metadata" class="font-metadata text-metadata text-muted">Verified escrow records • 2 JV partners</span>
           </div>
 
           <div class="p-space-6 flex flex-col gap-space-1">
-            <span data-design-text-token="metadata" class="font-metadata text-metadata font-medium text-secondary">Outstanding review</span>
+            <span data-design-text-token="metadata" class="metric-label font-metadata text-secondary">Outstanding review</span>
             <span data-design-text-token="financial-display" class="font-display text-financial-display text-warning tabular-nums">$400,000</span>
             <span data-design-text-token="metadata" class="font-metadata text-metadata text-muted">2 open differences • Needs review</span>
           </div>
@@ -150,9 +150,9 @@
         <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_320px] gap-space-6 items-start">
           <!-- Funding Reconciliation Ledger -->
           <section aria-labelledby="ledger-heading" class="flex flex-col gap-space-3 min-w-0">
-            <div class="flex items-center justify-between gap-space-4">
+            <div class="flex flex-wrap items-center justify-between gap-space-3">
               <h2 id="ledger-heading" data-design-text-token="section-title" class="font-title text-section-title text-ink">Funding reconciliation</h2>
-              <a href="funding.html" class="inline-flex items-center gap-space-1 font-table text-table font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus rounded-control">
+              <a href="funding.html" class="outline-action font-table text-table">
                 <span data-design-text-token="table">View full register</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
               </a>
@@ -225,19 +225,19 @@
                     </td>
                   </tr>
                 </tbody>
-                <tfoot class="bg-surface-subtle border-t border-border">
+                <tfoot class="table-footer bg-surface-subtle border-t border-border">
                   <tr class="h-11 font-medium">
                     <td class="px-space-4 font-table text-table text-ink">
-                      <span data-design-text-token="table">Total • FY 2026 (2 obligations)</span>
+                      <span data-design-text-token="table">Total • FY 2026 (<strong>2</strong> obligations)</span>
                     </td>
                     <td class="px-space-4 font-table text-table text-ink text-right tabular-nums">
-                      <span data-design-text-token="table">$1,500,000</span>
+                      <strong data-design-text-token="table">$1,500,000</strong>
                     </td>
                     <td class="px-space-4 font-table text-table text-ink text-right tabular-nums">
-                      <span data-design-text-token="table">$1,100,000</span>
+                      <strong data-design-text-token="table">$1,100,000</strong>
                     </td>
                     <td class="px-space-4 font-table text-table text-ink text-right tabular-nums">
-                      <span data-design-text-token="table">$400,000</span>
+                      <strong data-design-text-token="table">$400,000</strong>
                     </td>
                     <td class="px-space-4 font-metadata text-metadata text-muted">
                       <span data-design-text-token="metadata">—</span>
@@ -304,22 +304,22 @@
               <h2 id="wells-heading" data-design-text-token="subheading" class="font-subheading text-subheading text-ink">Well status (20)</h2>
               <span data-design-text-token="metadata" class="font-metadata text-metadata text-muted">Field A-01</span>
             </div>
-            <div class="h-2.5 w-full rounded-tag overflow-hidden flex bg-surface-subtle" role="img" aria-label="12 Producing, 5 Suspended, 3 Awaiting abandonment">
+            <div class="progress-track h-2.5 w-full flex bg-surface-subtle" role="img" aria-label="12 Producing, 5 Suspended, 3 Awaiting abandonment">
               <div class="bg-success h-full" style="width: 60%"></div>
               <div class="bg-warning h-full" style="width: 25%"></div>
               <div class="bg-info h-full" style="width: 15%"></div>
             </div>
             <div class="flex flex-wrap items-center gap-space-4 font-metadata text-metadata text-secondary">
-              <span data-design-text-token="metadata" class="inline-flex items-center gap-space-1.5">
-                <span class="w-2 h-2 rounded-tag bg-success inline-block" aria-hidden="true"></span>
+              <span data-design-text-token="metadata" class="legend-item">
+                <span class="legend-dot bg-success" aria-hidden="true"></span>
                 Producing 12
               </span>
-              <span data-design-text-token="metadata" class="inline-flex items-center gap-space-1.5">
-                <span class="w-2 h-2 rounded-tag bg-warning inline-block" aria-hidden="true"></span>
+              <span data-design-text-token="metadata" class="legend-item">
+                <span class="legend-dot bg-warning" aria-hidden="true"></span>
                 Suspended 5
               </span>
-              <span data-design-text-token="metadata" class="inline-flex items-center gap-space-1.5">
-                <span class="w-2 h-2 rounded-tag bg-info inline-block" aria-hidden="true"></span>
+              <span data-design-text-token="metadata" class="legend-item">
+                <span class="legend-dot bg-info" aria-hidden="true"></span>
                 Awaiting 3
               </span>
             </div>
@@ -350,12 +350,12 @@
             <h2 id="activity-heading" data-design-text-token="subheading" class="font-subheading text-subheading text-ink">Recent imports and review history</h2>
             <ul class="flex flex-col gap-space-2 font-metadata text-metadata">
               <li class="flex items-start justify-between gap-space-3">
-                <span data-design-text-token="metadata" class="text-secondary">Matched escrow deposit records to DL-001 &amp; DL-002</span>
-                <span data-design-text-token="metadata" class="text-muted shrink-0 tabular-nums">09 Dec, 09:42 WAT</span>
+                <span data-design-text-token="metadata" class="entry-description text-secondary">Matched escrow deposit records to DL-001 &amp; DL-002</span>
+                <time datetime="2026-12-09T09:42:00+01:00" data-design-text-token="metadata" class="entry-date text-muted shrink-0 tabular-nums">09 Dec, 09:42 WAT</time>
               </li>
               <li class="flex items-start justify-between gap-space-3 pt-space-2 border-t border-border">
-                <span data-design-text-token="metadata" class="text-secondary">Imported FY 2026 approved schedule (2 rows, Sheet 1)</span>
-                <span data-design-text-token="metadata" class="text-muted shrink-0 tabular-nums">09 Dec, 09:15 WAT</span>
+                <span data-design-text-token="metadata" class="entry-description text-secondary">Imported FY 2026 approved schedule (2 rows, Sheet 1)</span>
+                <time datetime="2026-12-09T09:15:00+01:00" data-design-text-token="metadata" class="entry-date text-muted shrink-0 tabular-nums">09 Dec, 09:15 WAT</time>
               </li>
             </ul>
           </section>
