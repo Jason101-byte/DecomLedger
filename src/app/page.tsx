@@ -27,10 +27,10 @@ export default function Home() {
             </div>
             <p className="mt-4 text-sm text-muted">For upstream operators, JV partners, and assurance teams.</p>
           </div>
-          <article aria-label="Demo reconciliation ledger" className="min-w-0 overflow-hidden rounded-xl border border-line bg-white shadow-lg shadow-rail/8">
-            <div className="flex items-center justify-between gap-2 bg-rail px-4 py-3.5 text-sm text-rail-text sm:px-5">
-              <span>Demo Field A-01 <span className="mx-1 text-copper-light" aria-hidden="true">/</span> FY 2026</span>
-              <span className="font-mono text-xs">USD</span>
+          <article aria-label="Demo reconciliation ledger" className="min-w-0 overflow-hidden rounded-xl border border-line bg-paper shadow-lg shadow-rail/8">
+            <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3.5 text-sm sm:px-5">
+              <span className="font-semibold">Demo Field A-01 <span className="mx-1 text-copper" aria-hidden="true">/</span> <span className="font-normal text-muted">FY 2026</span></span>
+              <span className="font-mono text-xs text-muted">USD</span>
             </div>
             <div className="p-4 sm:p-5">
               <h2 className="text-xl font-semibold">Funding reconciliation</h2>
@@ -48,25 +48,25 @@ export default function Home() {
                 </thead>
                 <tbody>
                   {['A', 'B'].map((partner, index) => (
-                    <tr key={partner} className={index ? 'bg-[#f5e7dd]' : ''}>
+                    <tr key={partner} className={index ? 'bg-[#f5dce6]' : ''}>
                       <td className="p-2"><strong className="font-mono">DL-00{index + 1}</strong> <span className="text-muted">Partner {partner}</span></td>
                       <td className="p-2 tabular-nums">$200,000</td>
-                      <td className="p-2 text-copper">Needs review</td>
+                      <td className="p-2"><span className="inline-block rounded-full bg-[#fbf0db] px-2 py-0.5 text-[0.6875rem] font-medium whitespace-nowrap text-[#754a11]">Needs review</span></td>
                     </tr>
                   ))}
                 </tbody>
               </table>
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-l-2 border-copper bg-paper p-3 text-sm">
                 <div>
-                  <h3 className="font-semibold">DL-002 source evidence</h3>
-                  <p className="text-muted">Approved schedule · row 9<br />Escrow statement · row 15</p>
+                  <h3 className="text-[0.9375rem] font-semibold">DL-002 source evidence</h3>
+                  <p className="text-xs text-muted">Approved schedule · row 9<br />Escrow statement · row 15</p>
                 </div>
-                <a href="/demo/funding.html?obligation=DL-002" className="text-link">Inspect obligation</a>
+                <a href="/demo/funding.html?obligation=DL-002" className="action bg-transparent text-copper">Inspect obligation</a>
               </div>
             </div>
           </article>
         </section>
-        <section id="workflow" className="border-y border-line bg-white">
+        <section id="workflow" className="border-y border-line bg-paper">
           <div className="mx-auto w-[min(100%-2rem,80rem)] py-8 md:py-12">
             <h2 className="text-2xl font-semibold">From contribution to source record.</h2>
             <div className="mt-5 grid gap-5 md:grid-cols-3">

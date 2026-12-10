@@ -4,6 +4,27 @@ const flow = document.body.dataset.step;
 const get = id => document.getElementById(id);
 const sampleEmail = "reviewer@decomledger.example";
 
+const landingToggle = document.querySelector(".landing-menu-toggle");
+const landingNavigation = get("landing-navigation");
+if (landingToggle && landingNavigation) {
+  const setMenuOpen = open => {
+    landingToggle.setAttribute("aria-expanded", String(open));
+    landingToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+  };
+  landingToggle.hidden = false;
+  landingToggle.addEventListener("click", () => setMenuOpen(landingToggle.getAttribute("aria-expanded") !== "true"));
+  landingNavigation.addEventListener("click", event => {
+    if (event.target.closest("a")) setMenuOpen(false);
+  });
+  landingToggle.closest("header").addEventListener("keydown", event => {
+    if (event.key === "Escape" && landingToggle.getAttribute("aria-expanded") === "true") {
+      event.preventDefault();
+      setMenuOpen(false);
+      landingToggle.focus();
+    }
+  });
+}
+
 for (const button of document.querySelectorAll("[data-password]")) {
   button.addEventListener("click", () => {
     const field = get(button.dataset.password);
