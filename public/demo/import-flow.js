@@ -44,10 +44,19 @@
 
   function mapping() {
     const fileSection = $("#choose-import-file");
+    const selected = $("#selected-import-file");
     const mapSection = $("#map-import-fields");
     const form = $("#import-mapping-form");
     const error = $("#import-mapping-error");
     $("#import-filename").textContent = filename;
+    $("#selected-csv-rows").replaceChildren(...source.map(item => {
+      const row = el("tr");
+      const reference = el("th", String(item.row), "font-technical text-technical-id font-medium");
+      reference.scope = "row";
+      row.append(reference, el("td", item.record.id), el("td", item.record.partner),
+        el("td", number(item.amount), "tabular-nums"), el("td", item.currency));
+      return row;
+    }));
     $("#import-field-rows").replaceChildren(...columns.map(column => {
       const row = el("tr");
       const field = el("select", "", "control max-w-full");
@@ -68,6 +77,10 @@
     }));
 
     $("#use-demo-csv").onclick = () => {
+      selected.hidden = false;
+      focusHeading("#selected-file-heading");
+    };
+    $("#continue-to-mapping").onclick = () => {
       fileSection.hidden = true;
       mapSection.hidden = false;
       showSteps(2);
@@ -94,15 +107,18 @@
         form.elements.namedItem(mismatch.name).focus();
         return;
       }
-      sessionStorage.removeItem(storageKey);
+      sessionStorage.setItem(storageKey, JSON.stringify({ step: 3, decisions: {}, confirmedAt: null }));
       location.href = url("imports");
     };
     showSteps(1);
   }
 
   function importWorkspace() {
-    const saved = JSON.parse(sessionStorage.getItem(storageKey) || "null");
-    const state = saved || { step: 3, decisions: {}, confirmedAt: null };
+    const state = JSON.parse(sessionStorage.getItem(storageKey) || "null");
+    if (!state) {
+      location.replace(url("import-mapping"));
+      return;
+    }
     const details = row => state.decisions[row.row];
     const status = row => details(row)?.outcome || (row.issue ? "pending" : "ready");
     const description = row => details(row)?.note || (row.issue ? "Awaiting a resolution" : "Ready to import");

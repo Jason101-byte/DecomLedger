@@ -92,10 +92,32 @@
         <section id="choose-import-file" class="grid gap-space-3 border border-border rounded-panel p-space-4" aria-labelledby="choose-file-heading">
           <h2 id="choose-file-heading" class="font-title text-section-title text-ink" tabindex="-1">Choose a file</h2>
           <p class="font-table text-table text-secondary">The demo CSV contains four escrow rows, including one duplicate and one currency mismatch.</p>
-          <p id="import-filename" class="font-technical text-technical-id"></p>
           <div class="import-actions">
             <button type="button" class="control primary-control" id="use-demo-csv">Use sample CSV</button>
             <button type="button" class="control" id="download-demo-csv">Download sample CSV</button>
+          </div>
+          <div id="selected-import-file" class="grid gap-space-3 min-w-0" hidden>
+            <div>
+              <h3 id="selected-file-heading" class="font-subheading text-subheading text-ink" tabindex="-1">Selected CSV</h3>
+              <p id="import-filename" class="import-note font-technical text-technical-id"></p>
+            </div>
+            <div class="bg-surface border border-border rounded-panel overflow-x-auto" role="region" aria-label="Selected CSV preview">
+              <table class="w-full border-collapse text-left import-table">
+                <thead class="bg-surface-subtle border-b border-border">
+                  <tr class="font-metadata text-metadata text-secondary">
+                    <th scope="col">Source row</th>
+                    <th scope="col">obligation_ref</th>
+                    <th scope="col">partner_name</th>
+                    <th scope="col">deposit_amount</th>
+                    <th scope="col">ccy</th>
+                  </tr>
+                </thead>
+                <tbody id="selected-csv-rows" class="divide-y divide-border font-table text-table"></tbody>
+              </table>
+            </div>
+            <div class="import-actions">
+              <button type="button" class="control primary-control" id="continue-to-mapping">Continue to field mapping</button>
+            </div>
           </div>
         </section>
 
