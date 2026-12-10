@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { redirect } from 'next/navigation';
+import { connection } from 'next/server';
 import { WorkspaceNavigation, WorkspaceScope } from '@/components/workspace/navigation';
 import { hasSupabase } from '@/lib/supabase/config';
 import { loadWorkspace } from '@/lib/workspace';
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function WorkspaceLayout({ children }: { children: ReactNode }) {
+  await connection();
   if (!hasSupabase) redirect('/sign-in');
   const { active, accountName, workspaces } = await loadWorkspace();
 
