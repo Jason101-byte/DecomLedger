@@ -21,7 +21,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
 button, input { font: inherit; }
-button { cursor: pointer; }
+a[href], button:enabled { cursor: pointer; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .skip { position: absolute; z-index: 10; background: var(--surface); padding: 8px 14px; left: 12px; top: -100px; }
@@ -38,12 +38,12 @@ button { cursor: pointer; }
   min-width: 44px;
   min-height: 44px;
   place-items: center;
-  border: 1px solid var(--control);
+  border: 0;
   border-radius: 6px;
   background: transparent;
   color: var(--ink);
+  transition: none;
 }
-.landing-menu-toggle:hover { background: #eeece6; }
 .landing-menu-icon { display: grid; gap: 5px; width: 20px; }
 .landing-menu-icon::before, .landing-menu-icon::after { content: ""; height: 2px; border-radius: 999px; background: currentColor; }
 .marketing-nav, .account-nav, .actions { display: flex; align-items: center; gap: 22px; }
@@ -103,8 +103,7 @@ button { cursor: pointer; }
 .sample-evidence { display: flex; gap: 16px; align-items: end; justify-content: space-between; padding-top: 16px; }
 .sample-evidence h3 { font-size: 15px; font-weight: 600; }
 .sample-evidence p { color: var(--muted); font-size: 12px; margin-top: 3px; }
-.sample-inspect { min-height: 44px; padding: 6px 12px; border-color: var(--control); color: var(--accent); font-size: 13px; white-space: nowrap; }
-.sample-inspect:hover { background: #eeece6; }
+.sample-inspect { min-height: 44px; padding: 6px 12px; border: 0; color: var(--accent); font-size: 13px; white-space: nowrap; transition: none; }
 .workflow { border-block: 1px solid var(--border); background: var(--paper); }
 .workflow-inner { padding-block: 42px 48px; }
 .workflow h2 { font-size: clamp(25px, 3vw, 38px); letter-spacing: -.035em; font-weight: 600; }

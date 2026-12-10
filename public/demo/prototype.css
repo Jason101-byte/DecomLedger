@@ -9,6 +9,7 @@
 }
 
 [hidden] { display: none !important; }
+a[href], button:enabled { cursor: pointer; }
 :focus-visible { outline: 2px solid #345d86; outline-offset: 3px; }
 .skip-link { position: fixed; top: 8px; left: 12px; transform: translateY(-180%); z-index: 30; background: #fff; padding: 8px 12px; }
 .skip-link:focus { transform: none; }
@@ -24,10 +25,7 @@ body[data-screen],
 [data-screen] .site-rail .text-rail-muted { color: var(--workspace-muted); }
 [data-screen] .site-rail .border-rail-active { border-color: var(--workspace-border); }
 [data-screen] :is(.site-rail, .mobile-menu-bar) .text-rail-accent { color: #8a4529; }
-[data-screen] :is(.site-rail, .mobile-nav) a:not([aria-current="page"]):hover,
-[data-screen] button.demo-tab:not([aria-pressed="true"]):hover,
-[data-screen] .menu-toggle:hover,
-[data-screen] .outline-action:hover {
+[data-screen] :is(.site-rail, .mobile-nav) a:not([aria-current="page"]):hover {
   background: var(--workspace-hover);
   color: var(--workspace-ink);
 }
@@ -43,6 +41,11 @@ body[data-screen],
 [data-screen] .demo-tab {
   border-radius: 999px;
   padding: 6px 12px;
+}
+
+[data-screen] :is(button.demo-tab, .menu-toggle, .transparent-action) {
+  border: 0;
+  transition: none;
 }
 
 [data-screen] .mobile-menu-bar {
@@ -74,12 +77,11 @@ body[data-screen],
   background: currentColor;
 }
 
-[data-screen] .outline-action {
+[data-screen] .transparent-action {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 36px;
-  border: 1px solid #777b72;
   border-radius: 6px;
   padding: 6px 12px;
   background: transparent;
@@ -126,7 +128,7 @@ body[data-screen],
   [data-screen] .site-rail { display: none; }
   [data-screen] .mobile-menu { min-height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 4px 16px; }
   [data-screen] .mobile-nav { display: grid; }
-  [data-screen] .outline-action { min-height: 44px; }
+  [data-screen] .transparent-action { min-height: 44px; }
   [data-screen] .scope-bar { height: auto; min-height: 56px; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
   [data-screen] .scope-bar > div { max-width: 100%; gap: 8px; }
   [data-screen] .scope-bar > div:last-child { flex-wrap: wrap; }

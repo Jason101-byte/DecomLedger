@@ -34,7 +34,7 @@ export function WorkspaceNavigation() {
       <div className="flex min-h-15 items-center justify-between gap-2 px-4 lg:border-b lg:border-white/12">
         <Brand inverse className="text-lg" />
         <button
-          type="button" ref={toggle} className="action border-rail-muted bg-transparent text-rail-text hover:bg-white/10 lg:hidden"
+          type="button" ref={toggle} className="action-transparent text-rail-text lg:hidden"
           aria-controls="workspace-navigation" aria-expanded={open} onClick={() => setOpen(!open)}
         >
           {open ? 'Close menu' : 'Menu'}

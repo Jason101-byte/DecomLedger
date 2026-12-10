@@ -17,7 +17,7 @@ export function PublicNavigation() {
       <div className="mx-auto flex min-h-17 w-[min(100%-2rem,80rem)] flex-wrap items-center justify-between gap-x-3 md:min-h-19">
         <Brand className="text-xl md:text-2xl" />
         <button
-          ref={toggle} type="button" className="action h-11 w-11 bg-transparent md:hidden"
+          ref={toggle} type="button" className="action-transparent h-11 w-11 md:hidden"
           aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={open} aria-controls="public-navigation" onClick={() => setOpen(!open)}
         >

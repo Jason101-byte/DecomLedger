@@ -61,7 +61,7 @@ export default function Home() {
                   <h3 className="text-[0.9375rem] font-semibold">DL-002 source evidence</h3>
                   <p className="text-xs text-muted">Approved schedule · row 9<br />Escrow statement · row 15</p>
                 </div>
-                <a href="/demo/funding.html?obligation=DL-002" className="action bg-transparent text-copper">Inspect obligation</a>
+                <a href="/demo/funding.html?obligation=DL-002" className="action-transparent text-copper">Inspect obligation</a>
               </div>
             </div>
           </article>

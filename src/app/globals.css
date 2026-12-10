@@ -36,15 +36,17 @@
   html { color-scheme: light; }
   body { @apply bg-paper font-sans text-ink; }
   :focus-visible { @apply outline-2 outline-offset-3 outline-focus; }
-  button:enabled { cursor: pointer; }
-  button:disabled { opacity: .62; }
+  a[href], button:enabled { cursor: pointer; }
+  button:disabled { cursor: default; opacity: .62; }
   select { appearance: auto; }
 }
 
 @layer components {
   .skip { @apply fixed top-[-100px] left-3 z-50 bg-white p-2 text-ink focus:top-3; }
   .brand { @apply inline-flex items-center gap-2 font-semibold tracking-tight whitespace-nowrap; }
-  .action { @apply inline-flex min-h-11 items-center justify-center rounded border border-control bg-white px-3 py-1.5 text-sm font-medium text-ink hover:bg-paper sm:min-h-9; }
+  .action, .action-transparent { @apply inline-flex min-h-11 items-center justify-center rounded px-3 py-1.5 text-sm font-medium text-ink sm:min-h-9; }
+  .action { @apply border border-control bg-white hover:bg-paper; }
+  .action-transparent { @apply border-0 bg-transparent transition-none; }
   .action-primary { @apply border-copper bg-copper font-semibold text-white hover:border-copper-dark hover:bg-copper-dark; }
   .public-action { @apply min-h-12 px-4 text-base font-semibold; }
   .text-link { @apply font-medium text-copper underline underline-offset-3 hover:text-copper-dark; }
