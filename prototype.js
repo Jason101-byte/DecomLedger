@@ -90,6 +90,16 @@ function setupShell() {
       brand.append(...brandBar.childNodes);
       brandBar.replaceWith(brand);
     }
+    const settingsLink = $("a[href='settings.html']", rail);
+    if (settingsLink) {
+      const screenIndexLink = el("a", "", settingsLink.className);
+      screenIndexLink.href = "screen-index.html";
+      const marker = el("i", "", "w-4 h-4 shrink-0");
+      marker.dataset.lucide = "layout-grid";
+      marker.setAttribute("aria-hidden", "true");
+      screenIndexLink.append(marker, el("span", "All screens"));
+      settingsLink.after(screenIndexLink);
+    }
     const links = all("a[href$='.html']", rail);
     const top = el("div", "", "mobile-menu mobile-menu-bar");
     const brand = el("strong", "DecomLedger");
@@ -144,7 +154,7 @@ function setupOverview() {
     const nav = el("nav", "", "mobile-nav");
     nav.id = "mobile-overview-navigation";
     nav.setAttribute("aria-label", "Mobile navigation");
-    for (const [label, page] of [["Overview", "overview"], ["Funding & obligations", "funding"], ["Well register", "wells"], ["Evidence & imports", "imports"], ["Reports", "reports"]]) {
+    for (const [label, page] of [["Overview", "overview"], ["Funding & obligations", "funding"], ["Well register", "wells"], ["Evidence & imports", "imports"], ["Reports", "reports"], ["All screens", "screen-index"]]) {
       const link = el("a", label);
       link.href = url(page);
       if (page === "overview") link.setAttribute("aria-current", "page");

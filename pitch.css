@@ -115,6 +115,16 @@ a[href], button:enabled { cursor: pointer; }
 .footer-inner .brand { font-size: 18px; }
 .footer-inner .brand img { width: 28px; height: 28px; }
 .footer-inner .text-link { font-size: 14px; }
+.screen-index { padding-block: clamp(30px, 6vw, 75px); }
+.screen-index h1 { font-size: clamp(33px, 5vw, 52px); line-height: 1.1; letter-spacing: -.04em; }
+.screen-index > p { margin-top: 10px; color: var(--muted); }
+.screen-index-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 16px; margin-top: 26px; align-items: start; }
+.screen-index-grid section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; }
+.screen-index-grid h2 { font-size: 18px; }
+.screen-index-grid p { margin-top: 4px; font-size: 14px; color: var(--muted); }
+.screen-index-grid ul { margin: 8px 0 0; padding: 0; list-style: none; }
+.screen-index-grid li + li { border-top: 1px solid var(--border); }
+.screen-index-grid a { display: flex; align-items: center; min-height: 44px; text-underline-offset: 3px; color: var(--accent); }
 .access-shell { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); background: var(--surface); }
 .access-pane { min-width: 0; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; }
 .access-header { min-height: 76px; padding: 14px clamp(24px, 4.4vw, 66px); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
